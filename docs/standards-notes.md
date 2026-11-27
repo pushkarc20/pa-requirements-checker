@@ -59,11 +59,30 @@ S10. fhir.resources (Python) has had no R4 sub-package since 7.0 (R4B only), so 
 project uses its own allow-list models.
 Source: https://pypi.org/project/fhir.resources/
 
+S11. DTR 2.2.0 defines the information-origin extension for
+QuestionnaireResponse.item.answer, with source codes auto-client, auto-server,
+override and manual. This project uses auto-client.
+Sources: https://www.hl7.org/fhir/us/davinci-dtr/en/StructureDefinition-information-origin.html ;
+https://www.hl7.org/fhir/us/davinci-dtr/en/ValueSet-informationOrigins.html
+
+S12. US Core 6.1.0 defines profiles for Condition (Problems and Health Concerns;
+Encounter Diagnosis), Coverage, Encounter, Observation, Patient and Procedure.
+Sources: https://www.hl7.org/fhir/us/core/STU6.1/profiles-and-extensions.html ;
+https://www.hl7.org/fhir/us/core/STU6.1/toc.html
+
+S13. Codes used by policy SHP-PA-CPAP-001:
+- ICD-10-CM G47.33, obstructive sleep apnea (adult) (pediatric): billable in FY 2026.
+  Source: https://icdlist.com/icd-10/G4733
+- LOINC 90563-8, obstructive apnea hypopnea index, measured over the study, member of
+  polysomnography panel 90568-7. Source: https://loinc.org/90563-8
+- LOINC 69990-0, apnea hypopnea index 24 hour, associated with the positive airway
+  pressure panel (device data, not a diagnostic study): used only to exclude it.
+  Source: https://www.findacode.com/loinc/69990-0--apnea-hypopnea-index-24-hour.html
+
 ## Not yet verified
 - CMS-0062-P final status.
 - Exact CRD/DTR/PAS versions CMS recommends for the Prior Authorization API; current
   PAS version.
 - DTR 2.2.0 US Core versions supported (seen as 3.1.1 / 6.1 / 7.0 on the 2.1.0 page).
-- DTR QuestionnaireResponse profile: any extension marking auto-populated answers.
-- US Core 6.1.0 profiles to use for each resource type (Step 2).
-- LOINC / SNOMED CT / ICD-10-CM codes for the synthetic policy concepts (Step 2).
+- ICD-10-CM G47.33 and G47.30 unchanged in the FY 2027 code set (effective
+  October 1, 2026).

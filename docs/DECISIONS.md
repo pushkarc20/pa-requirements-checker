@@ -34,3 +34,27 @@ Alternatives considered
 - Depend on eob-explainer at v0.2.0: rejected (installs the full app and Presidio).
 - Copy the privacy package too: rejected (requires Presidio and spaCy; not needed
   given the payload design).
+
+## D-002: Conflict check only where enabled; declared non-standard codes (2026-11-27)
+
+Context
+- SPEC v0.1 section 6 applied "conflicting values" to every item. For coverage and
+  diagnosis, records legitimately hold history (an old cancelled coverage, a
+  resolved diagnosis) next to current entries; treating that as a conflict would
+  send most patients to Needs review.
+- SPEC v0.1 named "a code from an unexpected code system" without saying how the
+  checker recognizes such a code as relevant.
+
+Decision
+- The conflict check runs only for items whose rule enables it; in policy v0.1.0
+  that is C3 (sleep study result) only.
+- Non-standard codes are declared per item in rules.yaml (the synthetic local code
+  system); only declared codes trigger UNEXPECTED_CODE_SYSTEM.
+- QuestionnaireResponse answers carry DTR's information-origin extension with source
+  "auto-client" (resolves the SPEC v0.1 section 7 open item).
+
+Consequences
+- SPEC updated to v0.2 (sections 6 and 7). policy/policy.md is the authority for
+  item-specific rules.
+- An undeclared non-standard code is not recognized and yields Missing, not Needs
+  review. Still never Met; listed as a limitation.

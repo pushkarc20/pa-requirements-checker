@@ -1,6 +1,6 @@
 # Specification: Prior Authorization Documentation Requirements Checker
 
-Version: 0.1 (draft for approval) · Date: 2026-11-27
+Version: 0.2 · Date: 2026-11-27 (v0.1 approved; v0.2 adds D-002 refinements)
 Related: docs/PLAN.md (scope), docs/DECISIONS.md, docs/standards-notes.md (sources)
 
 ## 1. Purpose
@@ -57,9 +57,12 @@ Definitions, applied per item using only resources relevant to that item's conce
 - Attestation required: the rule marks the item attestation-only. It is never
   evaluated against the record and never answered automatically.
 - Needs review: any relevant evidence is ambiguous: unexpected unit (no unit
-  conversion in MVP); a code from an unexpected code system for the concept;
-  relevant evidence exists only outside the lookback window; or in-window evidence
-  conflicts (at least one qualifying and at least one non-qualifying value).
+  conversion in MVP); a code from a declared non-standard code system for the
+  concept (listed per item in rules.yaml); relevant evidence exists only outside
+  the lookback window; or, for items whose rule enables the conflict check,
+  in-window evidence conflicts (at least one qualifying and at least one
+  non-qualifying value). Item-specific review reasons are defined in
+  policy/policy.md (D-002).
 - Met: at least one qualifying in-window resource and no condition for Needs review.
 - Not met: relevant in-window evidence exists and none of it qualifies.
 - Missing: no relevant evidence at all.
@@ -76,9 +79,10 @@ references (ResourceType/id) to the evidence used.
 - Answers only for items whose status is Met or Not met and whose answer is
   derivable from the evidence. No answer for Needs review, Missing or
   Attestation required.
-- To verify in Step 2: whether DTR 2.2.0's QuestionnaireResponse profile defines a
-  way to mark answers as auto-populated and their source; use it if so, otherwise
-  keep provenance in the gap report only.
+- Each answer carries the DTR information-origin extension
+  (http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/information-origin) with
+  source "auto-client" and no author. Evidence references stay in the gap report
+  (D-002).
 
 ## 8. Output: gap report (JSON)
 Per item: linkId, item text, status, reason code, evidence references, and the
