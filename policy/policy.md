@@ -1,7 +1,7 @@
 # Synthetic Health Plan: Prior Authorization Documentation Policy
 ## CPAP device, initial authorization, adults with obstructive sleep apnea
 
-Policy ID: SHP-PA-CPAP-001 · Version: 0.1.0 · Status: synthetic, for demonstration
+Policy ID: SHP-PA-CPAP-001 · Version: 0.1.1 · Status: synthetic, for demonstration
 
 > SYNTHETIC POLICY. "Synthetic Health Plan" is not a real payer. These criteria were
 > invented for a portfolio demonstration of documentation checking. They are
@@ -25,9 +25,10 @@ define medical necessity, and the checker never predicts an approval decision.
   value "SHP".
 - Local code system (non-standard codes that should be reviewed, not trusted):
   "https://github.com/pushkarc20/pa-requirements-checker/local-codes".
-- Ignored resources: any resource with status "entered-in-error", and any resource
-  or status that a criterion lists as ignored. Ignored resources never count as
-  evidence of any kind.
+- Ignored resources: any resource with status "entered-in-error" (for Condition,
+  which has no status element: verificationStatus "entered-in-error"), and any
+  resource or status that a criterion lists as ignored. Ignored resources never
+  count as evidence of any kind.
 
 ## 3. How each criterion gets its status
 For each criterion, the checker:
@@ -46,7 +47,11 @@ For each criterion, the checker:
       criterion's reason order.
    e. Only stale resources remain: Needs review (OUTSIDE_LOOKBACK).
 Evidence listed: the resources used in the deciding step, sorted by resource type
-and id. Ambiguity never resolves to Met.
+and id: for (a), every needs-review resource whatever its reason; for (b), every
+qualifying and non-qualifying resource; for (c), the qualifying resources; for (d),
+the non-qualifying resources; for (e), the stale resources. For C5 the evidence is
+the Patient. Missing and Attestation required list no evidence. Ambiguity never
+resolves to Met.
 
 ## 4. Criteria
 

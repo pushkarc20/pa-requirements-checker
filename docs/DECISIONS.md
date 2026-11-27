@@ -58,3 +58,27 @@ Consequences
   item-specific rules.
 - An undeclared non-standard code is not recognized and yields Missing, not Needs
   review. Still never Met; listed as a limitation.
+
+## D-003: Policy v0.1.1 clarifications found while writing held-out cases (2026-11-27)
+
+Context
+- Writing held-out cases from policy v0.1.0 exposed two ambiguities:
+  1. Condition has no status element; entered-in-error is recorded in
+     verificationStatus, which C2 otherwise treats as "not confirmed" (Not met).
+  2. "Evidence listed: the resources used in the deciding step" did not say which
+     resources each step uses.
+
+Decision
+- A Condition with verificationStatus "entered-in-error" is ignored like any other
+  entered-in-error resource.
+- Evidence per deciding step: (a) every needs-review resource, whatever its reason;
+  (b) every qualifying and non-qualifying resource; (c) the qualifying resources;
+  (d) the non-qualifying resources; (e) the stale resources. C5 cites the Patient.
+  Missing and Attestation required cite nothing.
+- Policy version 0.1.1 (wording clarification; no criterion changed). Questionnaire
+  items are unchanged, so the Questionnaire version stays 0.1.0.
+- New test: rules.yaml policy_version must equal the version in policy.md.
+
+Consequences
+- Made before the held-out set is frozen and before any engine code exists, so no
+  result is affected.

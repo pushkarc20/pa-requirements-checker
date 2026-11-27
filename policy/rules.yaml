@@ -4,7 +4,7 @@
 # Codes and versions are quoted so YAML never turns them into numbers.
 
 policy_id: "SHP-PA-CPAP-001"
-policy_version: "0.1.0"
+policy_version: "0.1.1"
 questionnaire_url: "https://github.com/pushkarc20/pa-requirements-checker/Questionnaire/shp-pa-cpap-001"
 questionnaire_version: "0.1.0"
 

@@ -10,7 +10,7 @@
   "subjectType": ["Patient"],
   "date": "2026-11-27",
   "publisher": "pa-requirements-checker (synthetic demonstration)",
-  "description": "SYNTHETIC. Documentation questionnaire for policy SHP-PA-CPAP-001 v0.1.0. Synthetic Health Plan is not a real payer; these items are invented for demonstration and are not clinical guidance.",
+  "description": "SYNTHETIC. Documentation questionnaire for policy SHP-PA-CPAP-001 v0.1.1. Synthetic Health Plan is not a real payer; these items are invented for demonstration and are not clinical guidance.",
   "item": [
     {
       "linkId": "C1",

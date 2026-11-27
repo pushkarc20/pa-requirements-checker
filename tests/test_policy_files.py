@@ -103,3 +103,9 @@ def test_code_references_use_declared_systems_and_string_codes() -> None:
                     assert entry["system"] in systems, (link_id, key)
                     code = entry.get("code", entry.get("value"))
                     assert isinstance(code, str), (link_id, key)
+
+
+def test_rules_policy_version_matches_policy_document() -> None:
+    match = re.search(r"Version: (\d+\.\d+\.\d+)", policy_text())
+    assert match is not None
+    assert load_rules()["policy_version"] == match.group(1)
