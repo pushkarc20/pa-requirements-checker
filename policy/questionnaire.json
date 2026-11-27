@@ -1,0 +1,52 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "shp-pa-cpap-001",
+  "url": "https://github.com/pushkarc20/pa-requirements-checker/Questionnaire/shp-pa-cpap-001",
+  "version": "0.1.0",
+  "name": "SHPCPAPInitialDocumentation",
+  "title": "Synthetic Health Plan: CPAP initial authorization documentation (SYNTHETIC)",
+  "status": "draft",
+  "experimental": true,
+  "subjectType": ["Patient"],
+  "date": "2026-11-27",
+  "publisher": "pa-requirements-checker (synthetic demonstration)",
+  "description": "SYNTHETIC. Documentation questionnaire for policy SHP-PA-CPAP-001 v0.1.0. Synthetic Health Plan is not a real payer; these items are invented for demonstration and are not clinical guidance.",
+  "item": [
+    {
+      "linkId": "C1",
+      "text": "Does the record show active coverage with Synthetic Health Plan on the as-of date?",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "linkId": "C2",
+      "text": "Does the record show an active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33)?",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "linkId": "C3",
+      "text": "Obstructive apnea-hypopnea index from the most recent diagnostic sleep study in the past 365 days (events per hour).",
+      "type": "decimal",
+      "required": true
+    },
+    {
+      "linkId": "C4",
+      "text": "Date of the most recent in-person ambulatory evaluation in the past 180 days.",
+      "type": "date",
+      "required": true
+    },
+    {
+      "linkId": "C5",
+      "text": "Is the patient 18 or older on the as-of date?",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "linkId": "C6",
+      "text": "The ordering clinician attests that the patient has received instruction on CPAP use and that a follow-up visit to assess benefit is planned.",
+      "type": "boolean",
+      "required": true
+    }
+  ]
+}

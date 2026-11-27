@@ -1,0 +1,102 @@
+# Machine-readable rules for policy/policy.md (SHP-PA-CPAP-001).
+# SYNTHETIC: invented for demonstration; not a real payer's policy.
+# policy/policy.md is the authority. tests/test_policy_files.py checks these files agree.
+# Codes and versions are quoted so YAML never turns them into numbers.
+
+policy_id: "SHP-PA-CPAP-001"
+policy_version: "0.1.0"
+questionnaire_url: "https://github.com/pushkarc20/pa-requirements-checker/Questionnaire/shp-pa-cpap-001"
+questionnaire_version: "0.1.0"
+
+code_systems:
+  icd10cm: "http://hl7.org/fhir/sid/icd-10-cm"
+  loinc: "http://loinc.org"
+  ucum: "http://unitsofmeasure.org"
+  act_code: "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+  local: "https://github.com/pushkarc20/pa-requirements-checker/local-codes"
+  payer_id: "https://github.com/pushkarc20/pa-requirements-checker/payer-id"
+
+ignored_statuses:
+  - "entered-in-error"
+
+items:
+  C1:
+    kind: "coverage"
+    answer_type: "boolean"
+    payer_identifier: {system: "payer_id", value: "SHP"}
+    qualifying_statuses: ["active"]
+    not_met_statuses: ["cancelled", "draft"]
+    conflict_check: false
+    not_met_reason_order: ["COVERAGE_NOT_ACTIVE"]
+    review_reason_order: []
+
+  C2:
+    kind: "condition"
+    answer_type: "boolean"
+    qualifying_codes:
+      - {system: "icd10cm", code: "G47.33"}
+    required_clinical_status: "active"
+    required_verification_status: "confirmed"
+    not_specific_codes:
+      - {system: "icd10cm", code: "G47.30"}
+    nonstandard_codes:
+      - {system: "local", code: "OSA"}
+    conflict_check: false
+    not_met_reason_order:
+      - "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED"
+      - "DIAGNOSIS_NOT_SPECIFIC"
+    review_reason_order:
+      - "UNEXPECTED_CODE_SYSTEM"
+      - "STATUS_ABSENT"
+
+  C3:
+    kind: "observation_quantity"
+    answer_type: "decimal"
+    qualifying_codes:
+      - {system: "loinc", code: "90563-8"}
+    nonstandard_codes:
+      - {system: "local", code: "AHI"}
+    # LOINC 69990-0 (24-hour AHI from a PAP device) is deliberately not listed:
+    # it is device data, not a diagnostic sleep study.
+    eligible_statuses: ["final", "amended", "corrected"]
+    preliminary_statuses: ["preliminary"]
+    lookback_days: 365
+    accepted_units:
+      - {system: "ucum", code: "/h"}
+      - {system: "ucum", code: "{events}/h"}
+    threshold: {comparator: ">=", value: 15}
+    conflict_check: true
+    not_met_reason_order:
+      - "VALUE_BELOW_THRESHOLD"
+    review_reason_order:
+      - "UNEXPECTED_CODE_SYSTEM"
+      - "PRELIMINARY_RESULT"
+      - "DATE_UNSUPPORTED"
+      - "VALUE_ABSENT"
+      - "VALUE_HAS_COMPARATOR"
+      - "UNEXPECTED_UNIT"
+
+  C4:
+    kind: "encounter"
+    answer_type: "date"
+    eligible_statuses: ["finished"]
+    lookback_days: 180
+    qualifying_class: {system: "act_code", code: "AMB"}
+    conflict_check: false
+    not_met_reason_order: ["NOT_AMBULATORY"]
+    review_reason_order: []
+
+  C5:
+    kind: "patient_age"
+    answer_type: "boolean"
+    min_age_years: 18
+    conflict_check: false
+    not_met_reason_order: ["UNDER_18"]
+    review_reason_order: ["IMPRECISE_DATE"]
+
+  C6:
+    kind: "attestation"
+    answer_type: "boolean"
+    conflict_check: false
+    not_met_reason_order: []
+    review_reason_order: []
