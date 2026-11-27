@@ -1,0 +1,69 @@
+# Standards notes
+
+Facts this project relies on, each with its source and the date it was checked.
+Re-verify before citing in the README or in interviews. Paraphrased, not quoted.
+
+## Verified (checked 2026-11-27)
+
+S1. CMS-0057-F impacted payers: Medicare Advantage organizations, state Medicaid and
+CHIP fee-for-service programs, Medicaid managed care plans, CHIP managed care
+entities, and QHP issuers on the Federally-facilitated Exchanges.
+Source: https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule
+
+S2. Original Medicare (Medicare FFS) is not in the impacted-payer list. CMS separately
+offers a Medicare FFS Prior Authorization API that some providers may use.
+Source: https://www.cms.gov/priorities/key-initiatives/burden-reduction/interoperability/frequently-asked-questions/general
+
+S3. Prior Authorization API compliance dates: generally January 1, 2027; for
+Medicaid managed care, rating periods beginning on or after January 1, 2027. The API
+must list covered items and services, identify documentation requirements, support
+requests and responses, and excludes drugs.
+Sources: https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f ;
+https://www.federalregister.gov/documents/2024/02/08/2024-00895/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-advancing-interoperability
+
+S4. Operational provisions (decision timeframes, specific denial reasons, public
+metrics) have 2026 compliance dates.
+Source: Federal Register link in S3. Exact timeframes (72 hours expedited, 7 days
+standard) seen only in secondary sources so far; confirm in the rule text before citing.
+
+S5. Required API standards include FHIR R4.0.1 and US Core. The adoption of
+US Core 3.1.1 (and SMART App Launch 1.0.0) in 45 CFR 170.215 expired January 1, 2026;
+CMS lists US Core 3.1.1 (expired) and 6.1.0. This project targets US Core 6.1.0.
+Sources: https://www.law.cornell.edu/cfr/text/45/170.215 ;
+https://www.cms.gov/files/document/required-api-io-standards-and-recommended-igs-api.pdf
+
+S6. HIPAA enforcement discretion exists for covered entities implementing an
+all-FHIR Prior Authorization API without the X12 278 standard.
+Source: https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/implementation-guides-standards/application-programming-interfaces-apis-relevant-standards-implementation-guides-igs
+
+S7. CMS-0062-P (2026 Interoperability Standards and Prior Authorization for Drugs)
+was released April 10, 2026 as a proposed rule; it would extend prior authorization
+requirements to drugs and update standards. Latest source found (about September
+2026) still describes it as proposed. Final status: not verified.
+Sources: https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule ;
+https://neolytix.com/articles/cms-0062/
+
+S8. Da Vinci DTR 2.2.0 (STU 2.2) was published March 27, 2026 and is the current
+published version. DTR expresses payer documentation requirements as FHIR
+Questionnaires with CQL logic, run in a SMART on FHIR or native EHR app, and uses
+the Structured Data Capture (SDC) guide.
+Sources: https://standups.hl7.org/2026/03/27/stu-publication-of-hl7-fhir-implementation-guide-documentation-templates-and-rules-dtr-edition-2-2-us-realm/ ;
+https://www.hl7.org/fhir/us/davinci-dtr/en/toc.html
+
+S9. Da Vinci CRD lets payers return coverage requirements (including whether prior
+authorization is needed and documentation requirements) to provider systems at the
+point of care, using CDS Hooks. Version 2.2.1 seen on hl7.org.
+Source: https://hl7.org/fhir/us/davinci-crd/2.2.1/en/
+
+S10. fhir.resources (Python) has had no R4 sub-package since 7.0 (R4B only), so this
+project uses its own allow-list models.
+Source: https://pypi.org/project/fhir.resources/
+
+## Not yet verified
+- CMS-0062-P final status.
+- Exact CRD/DTR/PAS versions CMS recommends for the Prior Authorization API; current
+  PAS version.
+- DTR 2.2.0 US Core versions supported (seen as 3.1.1 / 6.1 / 7.0 on the 2.1.0 page).
+- DTR QuestionnaireResponse profile: any extension marking auto-populated answers.
+- US Core 6.1.0 profiles to use for each resource type (Step 2).
+- LOINC / SNOMED CT / ICD-10-CM codes for the synthetic policy concepts (Step 2).
