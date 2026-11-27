@@ -1,0 +1,44 @@
+{
+  "case_id": "H03",
+  "as_of": "2026-02-10",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Missing everywhere: coverage with another payer only, no conditions, device AHI (LOINC 69990-0) only, planned visit only, no birth date.",
+  "items": {
+    "C1": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C2": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C3": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C4": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C5": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "H05",
+  "as_of": "2026-10-20",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Old cancelled coverage next to active; resolved OSA next to active; two in-window AHI values either side of 15 (conflict); entered-in-error visit ignored; 18th birthday on the as-of date.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/h05-cov-new"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/h05-osa-new"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "CONFLICTING_VALUES",
+      "evidence": [
+        "Observation/h05-ahi-a",
+        "Observation/h05-ahi-b"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/h05-visit"
+      ],
+      "answer": "2026-09-30"
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/h05-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

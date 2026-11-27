@@ -1,0 +1,50 @@
+{
+  "case_id": "H09",
+  "as_of": "2025-02-28",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Coverage ends on the as-of date (inclusive); only diagnosis is entered in error (ignored); AHI exactly 15 on 2024-02-29, exactly 365 days before; an entered-in-error AHI is ignored; encounter without a start date is ignored.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/h09-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C3": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Observation/h09-ahi"
+      ],
+      "answer": 15
+    },
+    "C4": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/h09-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "resourceType": "Bundle",
+  "id": "h03-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://github.com/pushkarc20/pa-requirements-checker/data-origin",
+        "code": "synthetic"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "h03-pat",
+        "identifier": [
+          {
+            "system": "https://github.com/pushkarc20/pa-requirements-checker/synthetic-mrn",
+            "value": "SYN-H03-PAT"
+          }
+        ],
+        "name": [
+          {
+            "family": "Synthetic",
+            "given": [
+              "H03-PAT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "h03-cov",
+        "status": "active",
+        "beneficiary": {
+          "reference": "Patient/h03-pat"
+        },
+        "payor": [
+          {
+            "identifier": {
+              "system": "https://github.com/pushkarc20/pa-requirements-checker/payer-id",
+              "value": "OTHER"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "h03-pap",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "69990-0"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/h03-pat"
+        },
+        "effectiveDateTime": "2026-01-20",
+        "valueQuantity": {
+          "value": 30,
+          "unit": "events/h",
+          "system": "http://unitsofmeasure.org",
+          "code": "{events}/h"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "h03-visit",
+        "status": "planned",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "subject": {
+          "reference": "Patient/h03-pat"
+        },
+        "period": {
+          "start": "2026-01-15"
+        }
+      }
+    }
+  ]
+}

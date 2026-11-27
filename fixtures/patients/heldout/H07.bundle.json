@@ -1,0 +1,144 @@
+{
+  "resourceType": "Bundle",
+  "id": "h07-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://github.com/pushkarc20/pa-requirements-checker/data-origin",
+        "code": "synthetic"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "h07-pat",
+        "identifier": [
+          {
+            "system": "https://github.com/pushkarc20/pa-requirements-checker/synthetic-mrn",
+            "value": "SYN-H07-PAT"
+          }
+        ],
+        "name": [
+          {
+            "family": "Synthetic",
+            "given": [
+              "H07-PAT"
+            ]
+          }
+        ],
+        "birthDate": "1962-11-30"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "h07-cov",
+        "status": "active",
+        "beneficiary": {
+          "reference": "Patient/h07-pat"
+        },
+        "payor": [
+          {
+            "identifier": {
+              "system": "https://github.com/pushkarc20/pa-requirements-checker/payer-id",
+              "value": "SHP"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-01-01"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "h07-osa",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "G47.33"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/h07-pat"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "h07-ahi",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "90563-8"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/h07-pat"
+        },
+        "effectiveDateTime": "2026-02-14",
+        "valueQuantity": {
+          "value": 20,
+          "unit": "events/h",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "h07-visit",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "subject": {
+          "reference": "Patient/h07-pat"
+        },
+        "period": {
+          "start": "2026-03-03"
+        }
+      }
+    }
+  ]
+}

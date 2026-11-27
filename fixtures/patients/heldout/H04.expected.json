@@ -1,0 +1,54 @@
+{
+  "case_id": "H04",
+  "as_of": "2026-05-05",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Coverage period ended; local OSA code; preliminary AHI; ambulatory visit 181 days before as-of (stale); year-only birth date.",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/h04-cov"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "needs_review",
+      "reason": "UNEXPECTED_CODE_SYSTEM",
+      "evidence": [
+        "Condition/h04-osa"
+      ],
+      "answer": null
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "PRELIMINARY_RESULT",
+      "evidence": [
+        "Observation/h04-ahi"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "needs_review",
+      "reason": "OUTSIDE_LOOKBACK",
+      "evidence": [
+        "Encounter/h04-visit"
+      ],
+      "answer": null
+    },
+    "C5": {
+      "status": "needs_review",
+      "reason": "IMPRECISE_DATE",
+      "evidence": [
+        "Patient/h04-pat"
+      ],
+      "answer": null
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

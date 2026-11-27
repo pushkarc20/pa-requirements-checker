@@ -1,0 +1,54 @@
+{
+  "case_id": "H02",
+  "as_of": "2026-09-01",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Not met everywhere: cancelled coverage, unspecified sleep apnea only, AHI below 15, virtual visit only, age 17.",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/h02-cov"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "not_met",
+      "reason": "DIAGNOSIS_NOT_SPECIFIC",
+      "evidence": [
+        "Condition/h02-sa"
+      ],
+      "answer": false
+    },
+    "C3": {
+      "status": "not_met",
+      "reason": "VALUE_BELOW_THRESHOLD",
+      "evidence": [
+        "Observation/h02-ahi"
+      ],
+      "answer": 9
+    },
+    "C4": {
+      "status": "not_met",
+      "reason": "NOT_AMBULATORY",
+      "evidence": [
+        "Encounter/h02-visit"
+      ],
+      "answer": null
+    },
+    "C5": {
+      "status": "not_met",
+      "reason": "UNDER_18",
+      "evidence": [
+        "Patient/h02-pat"
+      ],
+      "answer": false
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

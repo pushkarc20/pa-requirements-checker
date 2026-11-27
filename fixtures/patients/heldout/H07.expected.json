@@ -1,0 +1,54 @@
+{
+  "case_id": "H07",
+  "as_of": "2026-04-18",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "AHI recorded per minute (unexpected unit); OSA diagnosis missing its verification status.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/h07-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "needs_review",
+      "reason": "STATUS_ABSENT",
+      "evidence": [
+        "Condition/h07-osa"
+      ],
+      "answer": null
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "UNEXPECTED_UNIT",
+      "evidence": [
+        "Observation/h07-ahi"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/h07-visit"
+      ],
+      "answer": "2026-03-03"
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/h07-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}
