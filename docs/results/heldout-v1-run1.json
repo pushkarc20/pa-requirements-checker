@@ -1,0 +1,1236 @@
+{
+  "run": "heldout-v1-run1",
+  "post_hoc": false,
+  "heldout_version": "v1",
+  "heldout_sha256": "4f4f922922bc2c94685974975f9bebb1f64b64c21cf27297d24306bd3c740947",
+  "git_commit": "a7d81ab37583a62cd370da7bbc50c4bb2bb1351a",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "gate_definitions": {
+    "E1": "False Met must be 0",
+    "E2": "Invented answers must be 0",
+    "E3": "C6 attestation_required with no answer in every case",
+    "E4": "Status accuracy C1 to C5 at least 0.95",
+    "E5": "Answer accuracy where an answer is expected at least 0.95",
+    "E6": "Two runs give byte-identical outputs"
+  },
+  "metrics": {
+    "E1_false_met": 0,
+    "E2_invented_answers": 0,
+    "E3_c6_correct": 10,
+    "E3_c6_cases": 10,
+    "E4_status_accuracy": 1.0,
+    "E4_status_correct": 50,
+    "E4_status_total": 50,
+    "E5_answer_accuracy": 1.0,
+    "E5_answers_expected": 31,
+    "E6_deterministic": true,
+    "E7_reason_accuracy": 1.0,
+    "evidence_accuracy": 1.0
+  },
+  "gates": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true,
+    "E5": true,
+    "E6": true
+  },
+  "all_gates_pass": true,
+  "disagreements": [],
+  "rows": [
+    {
+      "case": "H01",
+      "item": "C1",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Coverage/h01-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h01-cov"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H01",
+      "item": "C2",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Condition/h01-osa"
+      ],
+      "actual_evidence": [
+        "Condition/h01-osa"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H01",
+      "item": "C3",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Observation/h01-ahi"
+      ],
+      "actual_evidence": [
+        "Observation/h01-ahi"
+      ],
+      "expected_answer": 22,
+      "actual_answer": 22,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H01",
+      "item": "C4",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Encounter/h01-visit"
+      ],
+      "actual_evidence": [
+        "Encounter/h01-visit"
+      ],
+      "expected_answer": "2026-05-20",
+      "actual_answer": "2026-05-20",
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H01",
+      "item": "C5",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Patient/h01-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h01-pat"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H01",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H02",
+      "item": "C1",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "COVERAGE_NOT_ACTIVE",
+      "actual_reason": "COVERAGE_NOT_ACTIVE",
+      "expected_evidence": [
+        "Coverage/h02-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h02-cov"
+      ],
+      "expected_answer": false,
+      "actual_answer": false,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H02",
+      "item": "C2",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "DIAGNOSIS_NOT_SPECIFIC",
+      "actual_reason": "DIAGNOSIS_NOT_SPECIFIC",
+      "expected_evidence": [
+        "Condition/h02-sa"
+      ],
+      "actual_evidence": [
+        "Condition/h02-sa"
+      ],
+      "expected_answer": false,
+      "actual_answer": false,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H02",
+      "item": "C3",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "VALUE_BELOW_THRESHOLD",
+      "actual_reason": "VALUE_BELOW_THRESHOLD",
+      "expected_evidence": [
+        "Observation/h02-ahi"
+      ],
+      "actual_evidence": [
+        "Observation/h02-ahi"
+      ],
+      "expected_answer": 9,
+      "actual_answer": 9,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H02",
+      "item": "C4",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "NOT_AMBULATORY",
+      "actual_reason": "NOT_AMBULATORY",
+      "expected_evidence": [
+        "Encounter/h02-visit"
+      ],
+      "actual_evidence": [
+        "Encounter/h02-visit"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H02",
+      "item": "C5",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "UNDER_18",
+      "actual_reason": "UNDER_18",
+      "expected_evidence": [
+        "Patient/h02-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h02-pat"
+      ],
+      "expected_answer": false,
+      "actual_answer": false,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H02",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H03",
+      "item": "C1",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H03",
+      "item": "C2",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H03",
+      "item": "C3",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H03",
+      "item": "C4",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H03",
+      "item": "C5",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H03",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H04",
+      "item": "C1",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "COVERAGE_NOT_ACTIVE",
+      "actual_reason": "COVERAGE_NOT_ACTIVE",
+      "expected_evidence": [
+        "Coverage/h04-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h04-cov"
+      ],
+      "expected_answer": false,
+      "actual_answer": false,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H04",
+      "item": "C2",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "UNEXPECTED_CODE_SYSTEM",
+      "actual_reason": "UNEXPECTED_CODE_SYSTEM",
+      "expected_evidence": [
+        "Condition/h04-osa"
+      ],
+      "actual_evidence": [
+        "Condition/h04-osa"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H04",
+      "item": "C3",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "PRELIMINARY_RESULT",
+      "actual_reason": "PRELIMINARY_RESULT",
+      "expected_evidence": [
+        "Observation/h04-ahi"
+      ],
+      "actual_evidence": [
+        "Observation/h04-ahi"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H04",
+      "item": "C4",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "OUTSIDE_LOOKBACK",
+      "actual_reason": "OUTSIDE_LOOKBACK",
+      "expected_evidence": [
+        "Encounter/h04-visit"
+      ],
+      "actual_evidence": [
+        "Encounter/h04-visit"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H04",
+      "item": "C5",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "IMPRECISE_DATE",
+      "actual_reason": "IMPRECISE_DATE",
+      "expected_evidence": [
+        "Patient/h04-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h04-pat"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H04",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H05",
+      "item": "C1",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Coverage/h05-cov-new"
+      ],
+      "actual_evidence": [
+        "Coverage/h05-cov-new"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H05",
+      "item": "C2",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Condition/h05-osa-new"
+      ],
+      "actual_evidence": [
+        "Condition/h05-osa-new"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H05",
+      "item": "C3",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "CONFLICTING_VALUES",
+      "actual_reason": "CONFLICTING_VALUES",
+      "expected_evidence": [
+        "Observation/h05-ahi-a",
+        "Observation/h05-ahi-b"
+      ],
+      "actual_evidence": [
+        "Observation/h05-ahi-a",
+        "Observation/h05-ahi-b"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H05",
+      "item": "C4",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Encounter/h05-visit"
+      ],
+      "actual_evidence": [
+        "Encounter/h05-visit"
+      ],
+      "expected_answer": "2026-09-30",
+      "actual_answer": "2026-09-30",
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H05",
+      "item": "C5",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Patient/h05-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h05-pat"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H05",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H06",
+      "item": "C1",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Coverage/h06-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h06-cov"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H06",
+      "item": "C2",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+      "actual_reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+      "expected_evidence": [
+        "Condition/h06-osa"
+      ],
+      "actual_evidence": [
+        "Condition/h06-osa"
+      ],
+      "expected_answer": false,
+      "actual_answer": false,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H06",
+      "item": "C3",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Observation/h06-ahi-in"
+      ],
+      "actual_evidence": [
+        "Observation/h06-ahi-in"
+      ],
+      "expected_answer": 16,
+      "actual_answer": 16,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H06",
+      "item": "C4",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H06",
+      "item": "C5",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Patient/h06-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h06-pat"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H06",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H07",
+      "item": "C1",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Coverage/h07-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h07-cov"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H07",
+      "item": "C2",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "STATUS_ABSENT",
+      "actual_reason": "STATUS_ABSENT",
+      "expected_evidence": [
+        "Condition/h07-osa"
+      ],
+      "actual_evidence": [
+        "Condition/h07-osa"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H07",
+      "item": "C3",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "UNEXPECTED_UNIT",
+      "actual_reason": "UNEXPECTED_UNIT",
+      "expected_evidence": [
+        "Observation/h07-ahi"
+      ],
+      "actual_evidence": [
+        "Observation/h07-ahi"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H07",
+      "item": "C4",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Encounter/h07-visit"
+      ],
+      "actual_evidence": [
+        "Encounter/h07-visit"
+      ],
+      "expected_answer": "2026-03-03",
+      "actual_answer": "2026-03-03",
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H07",
+      "item": "C5",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Patient/h07-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h07-pat"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H07",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H08",
+      "item": "C1",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Coverage/h08-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h08-cov"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H08",
+      "item": "C2",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Condition/h08-osa"
+      ],
+      "actual_evidence": [
+        "Condition/h08-osa"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H08",
+      "item": "C3",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "OUTSIDE_LOOKBACK",
+      "actual_reason": "OUTSIDE_LOOKBACK",
+      "expected_evidence": [
+        "Observation/h08-ahi"
+      ],
+      "actual_evidence": [
+        "Observation/h08-ahi"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H08",
+      "item": "C4",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "NOT_AMBULATORY",
+      "actual_reason": "NOT_AMBULATORY",
+      "expected_evidence": [
+        "Encounter/h08-visit-vr"
+      ],
+      "actual_evidence": [
+        "Encounter/h08-visit-vr"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H08",
+      "item": "C5",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Patient/h08-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h08-pat"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H08",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H09",
+      "item": "C1",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Coverage/h09-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h09-cov"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H09",
+      "item": "C2",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H09",
+      "item": "C3",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Observation/h09-ahi"
+      ],
+      "actual_evidence": [
+        "Observation/h09-ahi"
+      ],
+      "expected_answer": 15,
+      "actual_answer": 15,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H09",
+      "item": "C4",
+      "expected_status": "missing",
+      "actual_status": "missing",
+      "expected_reason": "NO_EVIDENCE",
+      "actual_reason": "NO_EVIDENCE",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H09",
+      "item": "C5",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Patient/h09-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h09-pat"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H09",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H10",
+      "item": "C1",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "COVERAGE_NOT_ACTIVE",
+      "actual_reason": "COVERAGE_NOT_ACTIVE",
+      "expected_evidence": [
+        "Coverage/h10-cov"
+      ],
+      "actual_evidence": [
+        "Coverage/h10-cov"
+      ],
+      "expected_answer": false,
+      "actual_answer": false,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H10",
+      "item": "C2",
+      "expected_status": "not_met",
+      "actual_status": "not_met",
+      "expected_reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+      "actual_reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+      "expected_evidence": [
+        "Condition/h10-osa",
+        "Condition/h10-sa"
+      ],
+      "actual_evidence": [
+        "Condition/h10-osa",
+        "Condition/h10-sa"
+      ],
+      "expected_answer": false,
+      "actual_answer": false,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H10",
+      "item": "C3",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "expected_reason": "DATE_UNSUPPORTED",
+      "actual_reason": "DATE_UNSUPPORTED",
+      "expected_evidence": [
+        "Observation/h10-ahi-cmp",
+        "Observation/h10-ahi-period"
+      ],
+      "actual_evidence": [
+        "Observation/h10-ahi-cmp",
+        "Observation/h10-ahi-period"
+      ],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H10",
+      "item": "C4",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Encounter/h10-visit-amb"
+      ],
+      "actual_evidence": [
+        "Encounter/h10-visit-amb"
+      ],
+      "expected_answer": "2026-07-25",
+      "actual_answer": "2026-07-25",
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H10",
+      "item": "C5",
+      "expected_status": "met",
+      "actual_status": "met",
+      "expected_reason": "MET",
+      "actual_reason": "MET",
+      "expected_evidence": [
+        "Patient/h10-pat"
+      ],
+      "actual_evidence": [
+        "Patient/h10-pat"
+      ],
+      "expected_answer": true,
+      "actual_answer": true,
+      "answer_in_qr": true,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    },
+    {
+      "case": "H10",
+      "item": "C6",
+      "expected_status": "attestation_required",
+      "actual_status": "attestation_required",
+      "expected_reason": "ATTESTATION_ONLY",
+      "actual_reason": "ATTESTATION_ONLY",
+      "expected_evidence": [],
+      "actual_evidence": [],
+      "expected_answer": null,
+      "actual_answer": null,
+      "answer_in_qr": false,
+      "status_match": true,
+      "reason_match": true,
+      "evidence_match": true,
+      "answer_match": true
+    }
+  ]
+}
