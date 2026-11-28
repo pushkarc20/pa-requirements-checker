@@ -119,3 +119,39 @@ Decision
 Consequences
 - Each interpretation has a dev case; a test plants bugs to confirm they are caught.
 - Listed in README limitations where a real payer policy would need to decide.
+
+## D-005: Model settings and the copied client, fixed before any live call (2026-11-28)
+
+Context
+- Step 7 compares claude-sonnet-5-5 and claude-haiku-5-5 under the rules in
+  docs/EVAL_PLAN.md section 8. The settings must be fixed before the comparison.
+- Facts checked in the Claude API docs on 2026-11-28 (platform.claude.com):
+  - Both models reject non-default temperature, top_p and top_k with a 400 error.
+  - Thinking is on by default and its tokens count toward max_tokens.
+  - Sonnet 5.5 rejects thinking "disabled"; its lowest setting is "between_tools"
+    (effort high or below). Haiku 5.5 accepts "disabled" at effort high or below.
+  - Effort is set with output_config.effort; structured JSON output with
+    output_config.format (type json_schema). Both models support it.
+  - JSON schemas are cached separately from message content; they must hold no
+    patient data. Ours hold only item IDs (C1 to C6).
+  - Price per million tokens: Sonnet 5.5 $2 input / $10 output; Haiku 5.5 $0.10 /
+    $0.50 for prompts up to 100,000 tokens (about 95% cheaper).
+  - Neither model is a Covered Model (those needing 30-day retention are the Fable
+    and Mythos families).
+
+Decision
+- Settings (src/pacheck/llm/anthropic_client.py, MODEL_SETTINGS):
+  - claude-sonnet-5-5: effort "low", thinking {"type": "between_tools"}.
+  - claude-haiku-5-5: effort "low", thinking {"type": "disabled"}.
+  - No sampling parameters, ever. Structured JSON output for the note.
+  Why: the note is a short, constrained wording task over facts the engine already
+  decided; up-front thinking adds cost and latency without changing those facts.
+- Client copied from Project A v0.2.0 (D-001) with these changes: a thinking setting,
+  an optional JSON schema on complete(), a for_model() constructor that refuses
+  models without recorded settings, a provenance header, 100-character lines. The
+  Ollama client is not copied (Project B is cloud-only for the wording layer).
+- Dependency: anthropic==2.14.0 (latest on PyPI, released 2026-11-24).
+
+Consequences
+- Changing a model or setting after the comparison starts requires a new decision
+  entry, and results under the old settings stay as reported.
