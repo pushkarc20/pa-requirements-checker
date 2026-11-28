@@ -1,0 +1,33 @@
+# Plain-language wording for policy/policy.md (SHP-PA-CPAP-001 v0.1.1).
+# SYNTHETIC. Used by the payload sent to the model and by the template fallback note.
+# Every number here (15, 18, 180, 365) is a policy number, never a patient value.
+# tests/test_payload.py checks that every item and every reason code is covered.
+
+requirements:
+  C1: "Active coverage with Synthetic Health Plan on the as-of date."
+  C2: "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33)."
+  C3: "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days."
+  C4: "An in-person ambulatory evaluation in the past 180 days."
+  C5: "The patient is 18 or older on the as-of date."
+  C6: "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+
+reasons:
+  MET: "The record contains qualifying documentation."
+  NO_EVIDENCE: "No relevant entry was found in the record."
+  ATTESTATION_ONLY: "This cannot be answered from the record; the ordering clinician must attest to it."
+  COVERAGE_NOT_ACTIVE: "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+  DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED: "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+  DIAGNOSIS_NOT_SPECIFIC: "Only unspecified sleep apnea (G47.30) is on file; the policy requires obstructive sleep apnea (G47.33)."
+  UNEXPECTED_CODE_SYSTEM: "A relevant entry uses a local, non-standard code, so a person needs to check it."
+  STATUS_ABSENT: "The diagnosis entry is missing its clinical or verification status."
+  VALUE_BELOW_THRESHOLD: "The most recent sleep study result in the past 365 days is below the policy threshold of 15 events per hour."
+  CONFLICTING_VALUES: "Sleep study results in the past 365 days disagree: some meet the threshold of 15 events per hour and some do not."
+  PRELIMINARY_RESULT: "A sleep study result is marked preliminary, not final."
+  DATE_UNSUPPORTED: "A sleep study result has no usable date, so it cannot be placed in the 365-day window."
+  VALUE_ABSENT: "A sleep study result has no numeric value."
+  VALUE_HAS_COMPARATOR: "A sleep study result is recorded as a bound (such as greater than a number) rather than an exact value."
+  UNEXPECTED_UNIT: "A sleep study result is recorded in an unexpected unit."
+  OUTSIDE_LOOKBACK: "Relevant entries exist, but all of them are older than the policy's lookback window."
+  NOT_AMBULATORY: "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+  UNDER_18: "The patient is under 18 on the as-of date."
+  IMPRECISE_DATE: "The birth date is incomplete or not a valid date, so age cannot be confirmed."
