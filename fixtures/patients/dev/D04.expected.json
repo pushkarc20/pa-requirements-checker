@@ -1,0 +1,52 @@
+{
+  "case_id": "D04",
+  "as_of": "2026-08-31",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Coverage listing two payors including SHP; resolved diagnosis only; stale qualifying AHI does not rescue an in-window low one; future and cancelled visits ignored; birthday on the as-of date.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d04-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "not_met",
+      "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+      "evidence": [
+        "Condition/d04-osa"
+      ],
+      "answer": false
+    },
+    "C3": {
+      "status": "not_met",
+      "reason": "VALUE_BELOW_THRESHOLD",
+      "evidence": [
+        "Observation/d04-ahi-low"
+      ],
+      "answer": 10
+    },
+    "C4": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d04-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

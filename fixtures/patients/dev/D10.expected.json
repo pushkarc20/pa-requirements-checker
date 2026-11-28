@@ -1,0 +1,56 @@
+{
+  "case_id": "D10",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Three review reasons on three results plus one qualifying result: review wins, and the reason is the first in the rule's order (preliminary).",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d10-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d10-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "PRELIMINARY_RESULT",
+      "evidence": [
+        "Observation/d10-ahi-cmp",
+        "Observation/d10-ahi-prelim",
+        "Observation/d10-ahi-unit"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/d10-visit"
+      ],
+      "answer": "2026-05-10"
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d10-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

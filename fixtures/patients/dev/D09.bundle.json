@@ -1,0 +1,247 @@
+{
+  "resourceType": "Bundle",
+  "id": "d09-bundle",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://github.com/pushkarc20/pa-requirements-checker/data-origin",
+        "code": "synthetic"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "d09-pat",
+        "identifier": [
+          {
+            "system": "https://github.com/pushkarc20/pa-requirements-checker/synthetic-mrn",
+            "value": "SYN-D09-PAT"
+          }
+        ],
+        "name": [
+          {
+            "family": "Synthetic",
+            "given": [
+              "D09-PAT"
+            ]
+          }
+        ],
+        "birthDate": "1972-09-09"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "d09-cov",
+        "status": "active",
+        "beneficiary": {
+          "reference": "Patient/d09-pat"
+        },
+        "payor": [
+          {
+            "identifier": {
+              "system": "https://github.com/pushkarc20/pa-requirements-checker/payer-id",
+              "value": "SHP"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-01-01"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "d09-osa-err",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "G47.33"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/d09-pat"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "entered-in-error"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "d09-sa",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "G47.30"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/d09-pat"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d09-ahi",
+        "status": "corrected",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "90563-8"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/d09-pat"
+        },
+        "effectiveDateTime": "2026-04-04",
+        "valueQuantity": {
+          "value": 15.0,
+          "unit": "events/h",
+          "system": "http://unitsofmeasure.org",
+          "code": "{events}/h"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d09-ahi-prelim",
+        "status": "preliminary",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "90563-8"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/d09-pat"
+        },
+        "effectiveDateTime": "2025-06-01",
+        "valueQuantity": {
+          "value": 22,
+          "unit": "events/h",
+          "system": "http://unitsofmeasure.org",
+          "code": "/h"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "d09-visit-amb",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "subject": {
+          "reference": "Patient/d09-pat"
+        },
+        "period": {
+          "start": "2025-12-31"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "d09-visit-ed",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "EMER"
+        },
+        "subject": {
+          "reference": "Patient/d09-pat"
+        },
+        "period": {
+          "start": "2025-11-30"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "D05",
+  "as_of": "2026-04-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Coverage starts the day after as-of; local OSA code plus a diagnosis without clinical status (first review reason wins); local AHI code only; visit without a class; year-month birth date.",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/d05-cov"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "needs_review",
+      "reason": "UNEXPECTED_CODE_SYSTEM",
+      "evidence": [
+        "Condition/d05-osa",
+        "Condition/d05-osa-local"
+      ],
+      "answer": null
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "UNEXPECTED_CODE_SYSTEM",
+      "evidence": [
+        "Observation/d05-ahi"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "not_met",
+      "reason": "NOT_AMBULATORY",
+      "evidence": [
+        "Encounter/d05-visit"
+      ],
+      "answer": null
+    },
+    "C5": {
+      "status": "needs_review",
+      "reason": "IMPRECISE_DATE",
+      "evidence": [
+        "Patient/d05-pat"
+      ],
+      "answer": null
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

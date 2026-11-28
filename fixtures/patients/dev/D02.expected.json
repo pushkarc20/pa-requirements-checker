@@ -1,0 +1,56 @@
+{
+  "case_id": "D02",
+  "as_of": "2026-03-20",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Several qualifying results and visits: the most recent supplies the answer.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d02-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d02-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Observation/d02-ahi-new",
+        "Observation/d02-ahi-old"
+      ],
+      "answer": 35
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/d02-visit-new",
+        "Encounter/d02-visit-old"
+      ],
+      "answer": "2026-03-01"
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d02-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

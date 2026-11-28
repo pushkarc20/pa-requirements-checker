@@ -1,0 +1,54 @@
+{
+  "case_id": "D19",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "An ended SHP coverage next to a current one (Met); comparator only; newer virtual visit does not block an in-person one; 18th birthday on as-of.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d19-cov-new"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d19-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "VALUE_HAS_COMPARATOR",
+      "evidence": [
+        "Observation/d19-ahi"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/d19-visit-amb"
+      ],
+      "answer": "2026-05-01"
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d19-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "D09",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Corrected AHI of exactly 15.0 in {events}/h; a stale preliminary result is set aside; entered-in-error OSA ignored, unspecified apnea remains; only stale visits.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d09-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "not_met",
+      "reason": "DIAGNOSIS_NOT_SPECIFIC",
+      "evidence": [
+        "Condition/d09-sa"
+      ],
+      "answer": false
+    },
+    "C3": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Observation/d09-ahi"
+      ],
+      "answer": 15
+    },
+    "C4": {
+      "status": "needs_review",
+      "reason": "OUTSIDE_LOOKBACK",
+      "evidence": [
+        "Encounter/d09-visit-amb",
+        "Encounter/d09-visit-ed"
+      ],
+      "answer": null
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d09-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

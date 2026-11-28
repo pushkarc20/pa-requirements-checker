@@ -1,0 +1,52 @@
+{
+  "case_id": "D07",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Coverage ended the day before; provisional and inactive diagnosis; AHI with a year-month date (unsupported); visit with a year-month start (ignored).",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/d07-cov"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "not_met",
+      "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+      "evidence": [
+        "Condition/d07-osa"
+      ],
+      "answer": false
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "DATE_UNSUPPORTED",
+      "evidence": [
+        "Observation/d07-ahi"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d07-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

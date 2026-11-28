@@ -82,3 +82,40 @@ Decision
 Consequences
 - Made before the held-out set is frozen and before any engine code exists, so no
   result is affected.
+
+## D-004: Engine interpretations where the policy is silent (2026-11-28)
+
+Context
+- Building the engine against the dev set surfaced inputs that policy v0.1.1 does
+  not address. Each is resolved conservatively (never toward Met) and recorded here
+  before the held-out set is run. No held-out expected label depends on them.
+
+Decision
+- Dates that are not a full, valid calendar date (year-only, year-month, or an
+  impossible date such as 1988-02-30):
+  - C3 effectiveDateTime: DATE_UNSUPPORTED (Needs review).
+  - C4 period.start: the encounter is ignored, as if it had no start.
+  - C5 birthDate: IMPRECISE_DATE (Needs review).
+  - C1 period start or end: the coverage does not qualify (COVERAGE_NOT_ACTIVE).
+- C1: an SHP coverage with no status, or any status other than "active", does not
+  qualify (COVERAGE_NOT_ACTIVE).
+- C4: an encounter with no class, or AMB from another code system, is
+  NOT_AMBULATORY.
+- Codings: a resource is relevant if any of its codings matches the item's codes. If
+  it carries a qualifying standard code, any non-standard code on it is disregarded.
+- C3 order of checks per result: ignored statuses and dates after the as-of date
+  first, then the window (stale results are set aside, policy step 2), then review
+  reasons (policy step 3). A missing or partial date cannot be placed in the window,
+  so it is DATE_UNSUPPORTED. A stale preliminary result is therefore stale, not
+  Needs review.
+- Each needs-review resource takes the first applicable reason in the item's order;
+  the item takes the first reason in that order across its resources.
+- Bundle rejections beyond SPEC 5: more than one Patient, a resource without an id,
+  duplicate resource ids, and wrongly typed fields.
+- as_of must be a calendar date; a timestamp is rejected.
+- The QuestionnaireResponse and gap report builders share src/pacheck/outputs.py
+  (the plan named qr.py).
+
+Consequences
+- Each interpretation has a dev case; a test plants bugs to confirm they are caught.
+- Listed in README limitations where a real payer policy would need to decide.

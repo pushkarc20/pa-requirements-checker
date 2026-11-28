@@ -1,0 +1,54 @@
+{
+  "case_id": "D20",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Boundaries: AHI exactly 365 days before as-of counts; visit and coverage end on the as-of date count; patient born that day (age 0).",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d20-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d20-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Observation/d20-ahi"
+      ],
+      "answer": 50
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/d20-visit"
+      ],
+      "answer": "2026-06-30"
+    },
+    "C5": {
+      "status": "not_met",
+      "reason": "UNDER_18",
+      "evidence": [
+        "Patient/d20-pat"
+      ],
+      "answer": false
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

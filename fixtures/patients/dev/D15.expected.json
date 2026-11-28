@@ -1,0 +1,52 @@
+{
+  "case_id": "D15",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Date part used as written: a visit late on the as-of date in a +14:00 zone counts; a result dated the day after in a -12:00 zone is ignored.",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d15-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d15-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/d15-visit"
+      ],
+      "answer": "2026-06-30"
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d15-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

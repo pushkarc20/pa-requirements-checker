@@ -1,0 +1,49 @@
+{
+  "case_id": "D11",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Other payer active and SHP draft; no diagnosis; AHI 15 and 14.9 in window (conflict); no visits; patient without a birth date.",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/d11-cov-shp"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "CONFLICTING_VALUES",
+      "evidence": [
+        "Observation/d11-ahi-a",
+        "Observation/d11-ahi-b"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C5": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

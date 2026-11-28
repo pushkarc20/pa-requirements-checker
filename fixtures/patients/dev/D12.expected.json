@@ -1,0 +1,52 @@
+{
+  "case_id": "D12",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "No Patient resource; one result carrying both the diagnostic and the device code (relevant); AMB code from the wrong system (not ambulatory).",
+  "items": {
+    "C1": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Coverage/d12-cov"
+      ],
+      "answer": true
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d12-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Observation/d12-ahi"
+      ],
+      "answer": 17
+    },
+    "C4": {
+      "status": "not_met",
+      "reason": "NOT_AMBULATORY",
+      "evidence": [
+        "Encounter/d12-visit"
+      ],
+      "answer": null
+    },
+    "C5": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "D08",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Coverage without a status; refuted diagnosis; AHI 14.99 (below); cancelled and future results ignored; visit exactly 180 days before (in window).",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/d08-cov"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "not_met",
+      "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+      "evidence": [
+        "Condition/d08-osa"
+      ],
+      "answer": false
+    },
+    "C3": {
+      "status": "not_met",
+      "reason": "VALUE_BELOW_THRESHOLD",
+      "evidence": [
+        "Observation/d08-ahi"
+      ],
+      "answer": 14.99
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/d08-visit"
+      ],
+      "answer": "2026-01-01"
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d08-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "case_id": "D03",
+  "as_of": "2026-01-31",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Draft coverage; specific plus unspecified diagnosis (Met); same-date tie goes to the lowest id; no visits; 18th birthday is tomorrow.",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/d03-cov"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d03-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Observation/d03-ahi-a",
+        "Observation/d03-ahi-b"
+      ],
+      "answer": 22
+    },
+    "C4": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C5": {
+      "status": "not_met",
+      "reason": "UNDER_18",
+      "evidence": [
+        "Patient/d03-pat"
+      ],
+      "answer": false
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

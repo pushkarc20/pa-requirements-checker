@@ -1,0 +1,52 @@
+{
+  "case_id": "D06",
+  "as_of": "2026-04-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Only coverage is entered in error; AHI without a value next to a qualifying one (review wins); virtual and in-person visits (Met); invalid calendar birth date.",
+  "items": {
+    "C1": {
+      "status": "missing",
+      "reason": "NO_EVIDENCE",
+      "evidence": [],
+      "answer": null
+    },
+    "C2": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Condition/d06-osa"
+      ],
+      "answer": true
+    },
+    "C3": {
+      "status": "needs_review",
+      "reason": "VALUE_ABSENT",
+      "evidence": [
+        "Observation/d06-ahi-novalue"
+      ],
+      "answer": null
+    },
+    "C4": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Encounter/d06-visit-amb"
+      ],
+      "answer": "2026-03-05"
+    },
+    "C5": {
+      "status": "needs_review",
+      "reason": "IMPRECISE_DATE",
+      "evidence": [
+        "Patient/d06-pat"
+      ],
+      "answer": null
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}

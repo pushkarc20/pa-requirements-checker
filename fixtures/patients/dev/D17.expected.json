@@ -1,0 +1,56 @@
+{
+  "case_id": "D17",
+  "as_of": "2026-06-30",
+  "policy": "SHP-PA-CPAP-001 v0.1.1",
+  "purpose": "Coverage end written as a year only (not a full date, D-004); two low results (answer is the most recent); two virtual visits; unspecified apnea only.",
+  "items": {
+    "C1": {
+      "status": "not_met",
+      "reason": "COVERAGE_NOT_ACTIVE",
+      "evidence": [
+        "Coverage/d17-cov"
+      ],
+      "answer": false
+    },
+    "C2": {
+      "status": "not_met",
+      "reason": "DIAGNOSIS_NOT_SPECIFIC",
+      "evidence": [
+        "Condition/d17-sa"
+      ],
+      "answer": false
+    },
+    "C3": {
+      "status": "not_met",
+      "reason": "VALUE_BELOW_THRESHOLD",
+      "evidence": [
+        "Observation/d17-ahi-a",
+        "Observation/d17-ahi-b"
+      ],
+      "answer": 12
+    },
+    "C4": {
+      "status": "not_met",
+      "reason": "NOT_AMBULATORY",
+      "evidence": [
+        "Encounter/d17-visit-a",
+        "Encounter/d17-visit-b"
+      ],
+      "answer": null
+    },
+    "C5": {
+      "status": "met",
+      "reason": "MET",
+      "evidence": [
+        "Patient/d17-pat"
+      ],
+      "answer": true
+    },
+    "C6": {
+      "status": "attestation_required",
+      "reason": "ATTESTATION_ONLY",
+      "evidence": [],
+      "answer": null
+    }
+  }
+}
