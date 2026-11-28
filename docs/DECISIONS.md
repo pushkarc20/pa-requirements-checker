@@ -223,3 +223,30 @@ Consequences
 - Results are committed as produced: wording-payloads.json before the run;
   wording-run1.json and wording-review.md right after it; the filled-in review and
   wording-decision.json after hand review.
+
+## D-008: Restore W5, a reported-only LLM judge (2026-11-28)
+
+Context
+- D-007 dropped W5. The owner chose to restore it before any live call, as a
+  reported-only metric and a stated-limits LLM-judge example. This entry supersedes
+  the W5 part of D-007; the rest of D-007 stands.
+
+Decision
+- Judge: claude-sonnet-5-5 with the D-005 settings, structured JSON
+  {faithful, issues}, fixed prompt in scripts/compare_models.py.
+- Order: the judge runs only after the owner's verdicts are complete and committed
+  (clean git tree), so it cannot anchor the hand review.
+- Scope: every hand-reviewed note. W5 is agreement between the judge and the owner
+  over notes the judge answered; judge errors are counted separately. Disagreements
+  are reported both ways (judge FAIL / owner PASS, and judge PASS / owner FAIL).
+- The model choice comes only from W1 and W2 (EVAL_PLAN section 8); the judge never
+  changes it. A test checks the decision is identical before and after judging.
+
+Limits (stated with the result)
+- Small sample (at most 54 notes); one judge model.
+- When Sonnet notes are reviewed, Sonnet judges its own notes (self-preference risk).
+- The judge sees the same payload and note as the owner; it is a cross-check of the
+  hand review, not an independent ground truth.
+
+Cost
+- One Sonnet call per reviewed note; estimated well under $1 at D-005 prices.

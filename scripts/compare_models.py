@@ -11,6 +11,9 @@ Three commands, run from the repo root:
   python scripts/compare_models.py decide
       Reads your PASS/FAIL verdicts from wording-review.md and applies the fixed
       model-choice rule. Writes wording-decision.json.
+  python scripts/compare_models.py judge
+      After your verdicts are committed, asks an LLM judge to check the same notes and
+      reports how often it agrees with you (W5, D-008). It never changes the decision.
 The API key is read by the SDK from the ANTHROPIC_API_KEY environment variable.
 """
 
@@ -26,6 +29,7 @@ from pathlib import Path
 
 from pacheck.engine import evaluate
 from pacheck.llm.anthropic_client import AnthropicClient
+from pacheck.llm.base import LLMError
 from pacheck.outputs import gap_report
 from pacheck.parse import load_bundle
 from pacheck.payload import NotePayload, build_payload, load_wording, payload_json, payload_sha256
@@ -37,6 +41,31 @@ CHEAP, STRONG = "claude-haiku-5-5", "claude-sonnet-5-5"
 MODELS = [CHEAP, STRONG]
 PRICE_PER_MTOK = {STRONG: (2.00, 10.00), CHEAP: (0.10, 0.50)}  # input, output (D-005)
 VERDICT = re.compile(r"^Verdict:\s*(PASS|FAIL|\?)\s*(.*)$", re.MULTILINE)
+HEADER = re.compile(r"^## (\S+) · payload ([0-9a-f]{8}) ·", re.MULTILINE)
+JUDGE_MODEL = STRONG
+JUDGE_MAX_TOKENS = 800
+JUDGE_PROMPT = """\
+You check a short note written for a prior authorization coordinator against the JSON
+payload it was written from. The payload's statuses are final.
+
+Return faithful = true only if all of these hold:
+- the note covers exactly the payload items whose status is not "met", with the same
+  item IDs and statuses;
+- every statement agrees with that item's requirement and explanation;
+- it adds no fact, number, date, code or name that is not in the payload;
+- it says nothing about approval, denial or their likelihood, and gives no clinical
+  advice or medical-necessity judgment.
+Otherwise return faithful = false and list each problem in issues (empty if none).
+"""
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "faithful": {"type": "boolean"},
+        "issues": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["faithful", "issues"],
+    "additionalProperties": False,
+}
 
 
 class Refused(RuntimeError):
@@ -49,6 +78,11 @@ def results_dir(root: Path) -> Path:
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def payload_sha256_prefix(payload: dict) -> str:
+    """First 8 hex characters of a payload's SHA-256, as shown in the review sheet."""
+    return payload_sha256(NotePayload.model_validate_json(json.dumps(payload)))[:8]
 
 
 # ---------- prepare ----------
@@ -224,14 +258,19 @@ def review_sheet(records: list[dict], entries: list[dict]) -> str:
 # ---------- decide ----------
 
 
-def read_verdicts(review_text: str) -> dict[str, list[str]]:
-    """Verdicts in sheet order, grouped by model (Haiku first, as in the sheet)."""
-    headers = re.findall(r"^## (\S+) · payload", review_text, flags=re.MULTILINE)
+def parse_review(review_text: str) -> list[tuple[str, str, str]]:
+    """(model, payload SHA-256 prefix, verdict) for each note block, in sheet order."""
+    headers = HEADER.findall(review_text)
     verdicts = VERDICT.findall(review_text)
     if len(headers) != len(verdicts):
         raise Refused("every note block needs exactly one Verdict line")
+    return [(m, sha8, v) for (m, sha8), (v, _) in zip(headers, verdicts, strict=True)]
+
+
+def read_verdicts(review_text: str) -> dict[str, list[str]]:
+    """Verdicts in sheet order, grouped by model (Haiku first, as in the sheet)."""
     grouped: dict[str, list[str]] = {model: [] for model in MODELS}
-    for model, (verdict, _) in zip(headers, verdicts, strict=True):
+    for model, _, verdict in parse_review(review_text):
         grouped[model].append(verdict)
     return grouped
 
@@ -282,6 +321,71 @@ def decide(root: Path) -> tuple[Path, dict]:
     return path, document
 
 
+# ---------- judge (W5, reported only) ----------
+
+
+def judge(root: Path, client=None, require_clean: bool = True) -> tuple[Path, dict]:
+    """Ask the judge about every hand-reviewed note; report agreement with the owner."""
+    results = results_dir(root)
+    judge_path = results / "wording-judge.json"
+    if judge_path.exists():
+        raise Refused("wording-judge.json already exists")
+    run_doc = json.loads((results / "wording-run1.json").read_text(encoding="utf-8"))
+    payload_text = (results / "wording-payloads.json").read_text(encoding="utf-8")
+    if sha256_text(payload_text) != run_doc["payloads_sha256"]:
+        raise Refused("wording-payloads.json changed since the run")
+    reviewed = [
+        row
+        for row in parse_review((results / "wording-review.md").read_text(encoding="utf-8"))
+        if row[2] != "?"
+    ]
+    if not any(model == CHEAP for model, _, _ in reviewed):
+        raise Refused(f"finish and commit the {CHEAP} hand review first")
+    commit = git_clean_commit(root) if require_clean else "unchecked"
+
+    payloads = {e["sha256"][:8]: e["payload"] for e in json.loads(payload_text)["payloads"]}
+    notes = {
+        (r["model"], r["payload_sha256"][:8]): r["note"]
+        for r in run_doc["records"]
+        if r["passed_validator"]
+    }
+    client = client or AnthropicClient.for_model(JUDGE_MODEL)
+    rows = []
+    for model, sha8, human in reviewed:
+        user = json.dumps({"payload": payloads[sha8], "note": notes[(model, sha8)]}, indent=2)
+        row = {"model": model, "payload_sha256_prefix": sha8, "human": human}
+        try:
+            result = client.complete(JUDGE_PROMPT, user, JUDGE_MAX_TOKENS, json_schema=JUDGE_SCHEMA)
+            verdict = json.loads(result.text)
+            row["judge"] = "PASS" if verdict["faithful"] is True else "FAIL"
+            row["issues"] = [str(issue) for issue in verdict.get("issues", [])]
+            row["cost_usd"] = cost_usd(JUDGE_MODEL, result.input_tokens, result.output_tokens)
+        except (LLMError, ValueError, KeyError, TypeError) as error:
+            row["judge"] = "ERROR"
+            row["issues"] = [f"judge call failed: {type(error).__name__}"]
+            row["cost_usd"] = 0.0
+        row["agree"] = row["judge"] == human
+        rows.append(row)
+    answered = [r for r in rows if r["judge"] != "ERROR"]
+    document = {
+        "run": run_doc["run"],
+        "git_commit": commit,
+        "judge_model": JUDGE_MODEL,
+        "note": "Reported only (EVAL_PLAN W5). The judge never overrides the hand review.",
+        "W5_agreement": round(sum(r["agree"] for r in answered) / len(answered), 4)
+        if answered
+        else None,
+        "judged": len(answered),
+        "judge_errors": len(rows) - len(answered),
+        "judge_fail_human_pass": sum(r["judge"] == "FAIL" and r["human"] == "PASS" for r in rows),
+        "judge_pass_human_fail": sum(r["judge"] == "PASS" and r["human"] == "FAIL" for r in rows),
+        "total_cost_usd": round(sum(r["cost_usd"] for r in rows), 6),
+        "rows": rows,
+    }
+    judge_path.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    return judge_path, document
+
+
 # ---------- entry point ----------
 
 
@@ -292,6 +396,7 @@ def main() -> None:
     run_cmd = sub.add_parser("run")
     run_cmd.add_argument("--approve", required=True, help="SHA-256 printed by 'prepare'")
     sub.add_parser("decide")
+    sub.add_parser("judge")
     args = parser.parse_args()
     try:
         if args.command == "prepare":
@@ -301,9 +406,13 @@ def main() -> None:
             _, review_path, document = run(ROOT, args.approve)
             print(json.dumps(document["summary"], indent=2))
             print(f"Review sheet: {review_path.relative_to(ROOT)}")
-        else:
+        elif args.command == "decide":
             path, document = decide(ROOT)
             print(json.dumps(document, indent=2))
+        else:
+            path, document = judge(ROOT)
+            summary = {k: v for k, v in document.items() if k != "rows"}
+            print(json.dumps(summary, indent=2))
     except Refused as exc:
         sys.exit(f"REFUSED: {exc}. Nothing was sent or written.")
 

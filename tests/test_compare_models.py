@@ -169,3 +169,72 @@ def test_model_choice_rule(w1, verdicts, choice) -> None:
 def test_sonnet_review_is_required_when_haiku_does_not_qualify() -> None:
     with pytest.raises(cm.Refused):
         cm.choose_model(summary(1.0, 1.0), {cm.CHEAP: ["FAIL"], cm.STRONG: ["?"]})
+
+
+# ---------- judge (W5, reported only, D-008) ----------
+
+
+class FakeJudge:
+    """Says faithful for every note, except for payload prefixes listed in `fail`."""
+
+    name = "fake-judge"
+
+    def __init__(self, fail: frozenset[str] = frozenset(), broken: bool = False) -> None:
+        self.fail, self.broken, self.calls = fail, broken, 0
+
+    def complete(self, system, user, max_tokens, json_schema=None) -> LLMResult:
+        self.calls += 1
+        if self.broken:
+            return LLMResult(text="not json", model=cm.JUDGE_MODEL)
+        payload = json.loads(user)["payload"]
+        prefix = cm.payload_sha256_prefix(payload)
+        verdict = {"faithful": prefix not in self.fail, "issues": []}
+        return LLMResult(
+            text=json.dumps(verdict), model=cm.JUDGE_MODEL, input_tokens=1, output_tokens=1
+        )
+
+
+def reviewed_root(tmp_path: Path):
+    root, sha, _ = prepared(tmp_path)
+    _, review_path, _ = cm.run(root, sha, clients=fakes(), require_clean=False)
+    return root, review_path
+
+
+def test_judge_waits_for_the_hand_review(tmp_path: Path) -> None:
+    root, _ = reviewed_root(tmp_path)
+    judge = FakeJudge()
+    with pytest.raises(cm.Refused):
+        cm.judge(root, client=judge, require_clean=False)
+    assert judge.calls == 0
+
+
+def test_judge_reports_agreement_and_never_changes_the_decision(tmp_path: Path) -> None:
+    root, review_path = reviewed_root(tmp_path)
+    fill_verdicts(review_path, cm.CHEAP, "PASS")
+    _, decision_before = cm.decide(root)
+    first = cm.HEADER.findall(review_path.read_text(encoding="utf-8"))[0][1]
+    _, doc = cm.judge(root, client=FakeJudge(fail=frozenset({first})), require_clean=False)
+    assert doc["judged"] == len(doc["rows"]) > 0
+    assert doc["judge_fail_human_pass"] == 1 and doc["judge_pass_human_fail"] == 0
+    assert doc["W5_agreement"] == round((doc["judged"] - 1) / doc["judged"], 4)
+    assert {r["model"] for r in doc["rows"]} == {cm.CHEAP}  # only reviewed notes
+    _, decision_after = cm.decide(root)
+    assert decision_after == decision_before
+    with pytest.raises(cm.Refused):
+        cm.judge(root, client=FakeJudge(), require_clean=False)
+
+
+def test_judge_errors_are_counted_not_scored(tmp_path: Path) -> None:
+    root, review_path = reviewed_root(tmp_path)
+    fill_verdicts(review_path, cm.CHEAP, "PASS")
+    _, doc = cm.judge(root, client=FakeJudge(broken=True), require_clean=False)
+    assert doc["W5_agreement"] is None and doc["judge_errors"] == len(doc["rows"])
+
+
+def test_judge_refuses_if_the_payload_file_changed(tmp_path: Path) -> None:
+    root, review_path = reviewed_root(tmp_path)
+    fill_verdicts(review_path, cm.CHEAP, "PASS")
+    path = root / "docs/results/wording-payloads.json"
+    path.write_text(path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    with pytest.raises(cm.Refused):
+        cm.judge(root, client=FakeJudge(), require_clean=False)
