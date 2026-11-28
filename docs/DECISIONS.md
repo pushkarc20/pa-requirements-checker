@@ -155,3 +155,38 @@ Decision
 Consequences
 - Changing a model or setting after the comparison starts requires a new decision
   entry, and results under the old settings stay as reported.
+
+## D-006: Note format, validator rules, template fallback and approval gate (2026-11-28)
+
+Context
+- SPEC 9 describes the wording layer; these are the concrete rules, fixed before any
+  live call so the Step 7 comparison (EVAL_PLAN section 8) is judged against them.
+
+Decision
+- Approved wording: policy/wording.yaml holds one requirement sentence per item and
+  one explanation per reason code, written from policy/policy.md. The payload and the
+  template note both use it. (SPEC 9 said "policy excerpts"; this is the same idea in
+  plain language, with a test that every item and reason code is covered.)
+- Payload: policy ID and, per item, link_id, requirement, status, reason code and
+  explanation. Nothing else (no values, dates, resource ids, answers or names).
+- Approval gate: the model is called only when the user approved the SHA-256 of the
+  exact payload text that will be sent. No approval, or a different hash: nothing is
+  sent and the template note is shown.
+- Note format: structured JSON {headline, items[{link_id, status, action}]}, one item
+  per payload item whose status is not "met", in payload order. The schema has item
+  ID and status enums and no patient data. Fixed system prompt in src/pacheck/summary.py.
+- Validator: the reply must parse into that shape; items and statuses must equal the
+  payload's non-met items exactly; numbers must already be in the payload (or be a
+  count from 0 to 6); no dates; no unknown item IDs and no other item's ID inside an
+  action; no wording about approval, denial, likelihood, guarantees, medical
+  necessity, recommendations or prescribing; an action may not say a not-met item is
+  met or satisfied; headline at most 40 words, each action at most 50.
+- Template fallback: a count headline plus the approved explanation for each item;
+  tested to pass the same validator for every dev case (EVAL_PLAN W3).
+- max_tokens 1500 per call.
+
+Consequences
+- The validator is deliberately strict. A false rejection shows the template note and
+  lowers W1 (pass rate); it never shows a wrong note.
+- The validator cannot judge meaning. Every model note that passes it is still
+  reviewed by hand (EVAL_PLAN W2) before a model is chosen.
