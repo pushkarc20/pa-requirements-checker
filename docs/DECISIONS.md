@@ -190,3 +190,36 @@ Consequences
   lowers W1 (pass rate); it never shows a wrong note.
 - The validator cannot judge meaning. Every model note that passes it is still
   reviewed by hand (EVAL_PLAN W2) before a model is chosen.
+
+## D-007: How the wording comparison runs, fixed before any live call (2026-11-28)
+
+Context
+- EVAL_PLAN section 8 sets the metrics and the model-choice rule. These are the
+  operating details, recorded before scripts/compare_models.py is run.
+
+Decision
+- Inputs: the payloads built from all 30 gap reports (20 dev, 10 held-out). Identical
+  payloads are sent once per model (27 unique of 30); each record lists its cases.
+- Approval: the owner reviews and commits docs/results/wording-payloads.json, then
+  passes its SHA-256 to the run command. The script refuses if the hash differs, if
+  payloads rebuilt from the fixtures differ from the file, if the git tree is not
+  clean, or if a run already exists. Each call still goes through the per-payload
+  approval gate (D-006).
+- W1 (validator pass rate) is over replies received; API failures are reported
+  separately and count toward neither.
+- W2 (hand review): every claude-haiku-5-5 note that passed the validator is reviewed
+  first. claude-sonnet-5-5 notes are reviewed only if Haiku does not qualify, because
+  the rule needs Sonnet's W2 only in that case; unreviewed notes are reported as such.
+- W4: cost from reported token counts at the D-005 prices; latency is wall-clock time
+  per call, including any SDK retries.
+- "No more than 5 points below" is computed in percentage points, rounded to avoid
+  floating-point edge effects.
+- W5 (LLM judge) is dropped. Every note that passes the validator is reviewed by hand,
+  and EVAL_PLAN already says a judge could never override that review, so a judge
+  would add a third model call per note without being able to change the decision.
+  This is a deviation from EVAL_PLAN section 8, recorded before the run.
+
+Consequences
+- Results are committed as produced: wording-payloads.json before the run;
+  wording-run1.json and wording-review.md right after it; the filled-in review and
+  wording-decision.json after hand review.
