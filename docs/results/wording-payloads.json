@@ -1,0 +1,1438 @@
+{
+  "payloads": [
+    {
+      "sha256": "3c9046134076a3743a461659cce639bc8a2fb4213a9d85d8e76f563eaab4ac68",
+      "cases": [
+        "D01",
+        "D02",
+        "H01"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "ca28b4c627634ee55df4b0e88751f52465590c44c02de4931ec267b88bd64a6f",
+      "cases": [
+        "D03"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "not_met",
+            "reason": "UNDER_18",
+            "explanation": "The patient is under 18 on the as-of date."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "a661f75d01b684db5600238aef2f27d02c85de460992fca4dc4a90a04f1f99e2",
+      "cases": [
+        "D04"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+            "explanation": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "not_met",
+            "reason": "VALUE_BELOW_THRESHOLD",
+            "explanation": "The most recent sleep study result in the past 365 days is below the policy threshold of 15 events per hour."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "70fb65d2986d367c26f1e54eaccdc2cfb635dd556f3637b29ec4ae62f69c1350",
+      "cases": [
+        "D05"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "needs_review",
+            "reason": "UNEXPECTED_CODE_SYSTEM",
+            "explanation": "A relevant entry uses a local, non-standard code, so a person needs to check it."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "UNEXPECTED_CODE_SYSTEM",
+            "explanation": "A relevant entry uses a local, non-standard code, so a person needs to check it."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "not_met",
+            "reason": "NOT_AMBULATORY",
+            "explanation": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "needs_review",
+            "reason": "IMPRECISE_DATE",
+            "explanation": "The birth date is incomplete or not a valid date, so age cannot be confirmed."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "0cb4d8c2ce647dca425151356e2aa51d328a6b55b29e53fe07a0decbc00a05d3",
+      "cases": [
+        "D06"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "VALUE_ABSENT",
+            "explanation": "A sleep study result has no numeric value."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "needs_review",
+            "reason": "IMPRECISE_DATE",
+            "explanation": "The birth date is incomplete or not a valid date, so age cannot be confirmed."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "e4e412a9e4ff6f59fa6246824958c0825c0ea9ae40d3ec0325a1f844605f0ee9",
+      "cases": [
+        "D07"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+            "explanation": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "DATE_UNSUPPORTED",
+            "explanation": "A sleep study result has no usable date, so it cannot be placed in the 365-day window."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "e5f10e3561102fe95ec18b51d69cb8677557d950f5c5af01c0a6af69c6510110",
+      "cases": [
+        "D08"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+            "explanation": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "not_met",
+            "reason": "VALUE_BELOW_THRESHOLD",
+            "explanation": "The most recent sleep study result in the past 365 days is below the policy threshold of 15 events per hour."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "68965fd58828e420d033961edd1d8e294112790d1d513df9ad9f5d83ef372cbc",
+      "cases": [
+        "D09"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_SPECIFIC",
+            "explanation": "Only unspecified sleep apnea (G47.30) is on file; the policy requires obstructive sleep apnea (G47.33)."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "needs_review",
+            "reason": "OUTSIDE_LOOKBACK",
+            "explanation": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "34fcfa3e2f6375b2d037a2d43b43fd15e8cdec057d06ec14997aa16e8498f669",
+      "cases": [
+        "D10"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "PRELIMINARY_RESULT",
+            "explanation": "A sleep study result is marked preliminary, not final."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "c4761294315c0a39b9d899e6abf1a10db65822b018946121136d035800c7a433",
+      "cases": [
+        "D11"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "CONFLICTING_VALUES",
+            "explanation": "Sleep study results in the past 365 days disagree: some meet the threshold of 15 events per hour and some do not."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "c74e6fdd9e91498b3c90527fedb9882e8e5f1cdf73f5f6ffa0d7a19e74b188f2",
+      "cases": [
+        "D12"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "not_met",
+            "reason": "NOT_AMBULATORY",
+            "explanation": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "b8793f9d031254b1e4703cf4735f97900456761d4b5f2629903fb9945a582454",
+      "cases": [
+        "D13",
+        "H03"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "1b641ea949e9dcb3722f7606fb3f10e50a1e97426df9578b48706f8b51adbd45",
+      "cases": [
+        "D14"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "OUTSIDE_LOOKBACK",
+            "explanation": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "bc5fafe43e04d862ee50351e6a996e9fee8fe898da927a65b7f24aca52b54388",
+      "cases": [
+        "D15"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "9fc5e1e9d4f6cac6b5d1cf4e5a04ec364f6d6a27f1aed850495e7c1817343ea6",
+      "cases": [
+        "D16"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "5593121783635898645ca32da490b899fe00001db3100745ab257d974bde3bb2",
+      "cases": [
+        "D17"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_SPECIFIC",
+            "explanation": "Only unspecified sleep apnea (G47.30) is on file; the policy requires obstructive sleep apnea (G47.33)."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "not_met",
+            "reason": "VALUE_BELOW_THRESHOLD",
+            "explanation": "The most recent sleep study result in the past 365 days is below the policy threshold of 15 events per hour."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "not_met",
+            "reason": "NOT_AMBULATORY",
+            "explanation": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "253594ef029759ee7e46ee5b976990f3d40f2a020ebe263e0b9590fa6112408e",
+      "cases": [
+        "D18"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "needs_review",
+            "reason": "UNEXPECTED_CODE_SYSTEM",
+            "explanation": "A relevant entry uses a local, non-standard code, so a person needs to check it."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "5451412d4a83b4c4cb45ad0789c9db98b2452d1f2f72386f05837586bf66eaa9",
+      "cases": [
+        "D19"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "VALUE_HAS_COMPARATOR",
+            "explanation": "A sleep study result is recorded as a bound (such as greater than a number) rather than an exact value."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "eeb1ca3bc0c750fe864447bd20aa0d50310f7ae7e972f66fa29034b75f43f6ff",
+      "cases": [
+        "D20"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "not_met",
+            "reason": "UNDER_18",
+            "explanation": "The patient is under 18 on the as-of date."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "4690a2b9b9b7fe7a37d84c3dd5264756dc642ff995d585980538734b86ab5e8a",
+      "cases": [
+        "H02"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_SPECIFIC",
+            "explanation": "Only unspecified sleep apnea (G47.30) is on file; the policy requires obstructive sleep apnea (G47.33)."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "not_met",
+            "reason": "VALUE_BELOW_THRESHOLD",
+            "explanation": "The most recent sleep study result in the past 365 days is below the policy threshold of 15 events per hour."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "not_met",
+            "reason": "NOT_AMBULATORY",
+            "explanation": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "not_met",
+            "reason": "UNDER_18",
+            "explanation": "The patient is under 18 on the as-of date."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "75d194d5614a1b4cad2735dd82faeba68955571aa98e4def6d3bc5f0ae03606c",
+      "cases": [
+        "H04"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "needs_review",
+            "reason": "UNEXPECTED_CODE_SYSTEM",
+            "explanation": "A relevant entry uses a local, non-standard code, so a person needs to check it."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "PRELIMINARY_RESULT",
+            "explanation": "A sleep study result is marked preliminary, not final."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "needs_review",
+            "reason": "OUTSIDE_LOOKBACK",
+            "explanation": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "needs_review",
+            "reason": "IMPRECISE_DATE",
+            "explanation": "The birth date is incomplete or not a valid date, so age cannot be confirmed."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "6d2d0211273427095e0f6c1992573236e8aa0b6e11e143563ea6b2eb769dc0ae",
+      "cases": [
+        "H05"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "CONFLICTING_VALUES",
+            "explanation": "Sleep study results in the past 365 days disagree: some meet the threshold of 15 events per hour and some do not."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "8bbb2e7757996a35608034f5c6d4580da10fb06f4d450c040727e9bf608080dc",
+      "cases": [
+        "H06"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+            "explanation": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "d52662631ab347daa0a41957a195a2f0d5a1f8ee949a546acec177eaeff9461c",
+      "cases": [
+        "H07"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "needs_review",
+            "reason": "STATUS_ABSENT",
+            "explanation": "The diagnosis entry is missing its clinical or verification status."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "UNEXPECTED_UNIT",
+            "explanation": "A sleep study result is recorded in an unexpected unit."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "ec0b54614f6438d89314c5daf9872d6364168bc727715c4df5f52cf59b0c578b",
+      "cases": [
+        "H08"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "OUTSIDE_LOOKBACK",
+            "explanation": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "not_met",
+            "reason": "NOT_AMBULATORY",
+            "explanation": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "1e45db31a502447aee5517c7e9f49229245ac6fa5bdd4ea8854e656de616c845",
+      "cases": [
+        "H09"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "missing",
+            "reason": "NO_EVIDENCE",
+            "explanation": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "78877eed318dde267291d49171549bda3ce1c726f9f82a8d1aee6ed73f476565",
+      "cases": [
+        "H10"
+      ],
+      "payload": {
+        "policy": "SHP-PA-CPAP-001 v0.1.1",
+        "items": [
+          {
+            "link_id": "C1",
+            "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+            "status": "not_met",
+            "reason": "COVERAGE_NOT_ACTIVE",
+            "explanation": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+            "status": "not_met",
+            "reason": "DIAGNOSIS_NOT_ACTIVE_OR_UNCONFIRMED",
+            "explanation": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+            "status": "needs_review",
+            "reason": "DATE_UNSUPPORTED",
+            "explanation": "A sleep study result has no usable date, so it cannot be placed in the 365-day window."
+          },
+          {
+            "link_id": "C4",
+            "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C5",
+            "requirement": "The patient is 18 or older on the as-of date.",
+            "status": "met",
+            "reason": "MET",
+            "explanation": "The record contains qualifying documentation."
+          },
+          {
+            "link_id": "C6",
+            "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+            "status": "attestation_required",
+            "reason": "ATTESTATION_ONLY",
+            "explanation": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      }
+    }
+  ]
+}
