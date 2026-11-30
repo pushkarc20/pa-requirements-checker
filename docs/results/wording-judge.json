@@ -1,0 +1,509 @@
+{
+  "run": "wording-run1",
+  "git_commit": "1fce10e9b994e3819318b0bfbec1af9ed2293a34",
+  "judge_model": "claude-sonnet-5-5",
+  "note": "Reported only (EVAL_PLAN W5). The judge never overrides the hand review.",
+  "W5_agreement": 0.8824,
+  "judged": 51,
+  "judge_errors": 0,
+  "judge_fail_human_pass": 3,
+  "judge_pass_human_fail": 3,
+  "total_cost_usd": 0.184492,
+  "rows": [
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "0cb4d8c2",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003224,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "1b641ea9",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002872,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "1e45db31",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002982,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "253594ef",
+      "human": "FAIL",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002902,
+      "agree": false
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "3c904613",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002624,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "4690a2b9",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "The headline says \"Five of six items need attention ... four are not met and one requires clinician attestation.\" The payload has five items with status not_met (C1-C5) and one attestation_required (C6), so \"four are not met\" is wrong; it should be five not met plus one attestation-required, i.e. six items needing attention."
+      ],
+      "cost_usd": 0.004812,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "5451412d",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "The headline says \"Three items need attention\" but the payload has only two non-met items (C3 and C6), and the note itself lists only two; the count is wrong and internally inconsistent with the \"one ... and one ...\" breakdown."
+      ],
+      "cost_usd": 0.00366,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "55931217",
+      "human": "PASS",
+      "judge": "FAIL",
+      "issues": [
+        "C4 note states 'Visits in the past 180 days were not in-person ambulatory visits, such as virtual or emergency visits', asserting the patient had virtual/emergency visits; the payload only says visits 'are not in-person ambulatory visits (for example virtual or emergency)' as an example of what fails the requirement, not a fact about this patient's visit types."
+      ],
+      "cost_usd": 0.004794,
+      "agree": false
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "68965fd5",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "The headline says 'Four of six documentation items need attention', but only three payload items (C2, C4, C6) have a status other than 'met'; the note's own item list also has three entries. The headline count is wrong and adds a number not supported by the payload.",
+        "The headline's breakdown (one diagnosis mismatch, one lookback review, one clinician attestation) sums to three, contradicting the stated 'four'."
+      ],
+      "cost_usd": 0.004478,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "6d2d0211",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002906,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "70fb65d2",
+      "human": "FAIL",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.0038,
+      "agree": false
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "75d194d5",
+      "human": "PASS",
+      "judge": "FAIL",
+      "issues": [
+        "C1: the note says \"the request cannot proceed on inactive coverage\", which is an outcome prediction/judgment about the request not in the payload (the payload only says coverage is not active).",
+        "C3: the note says to \"confirm the apnea-hypopnea index against the policy threshold\", but the payload only says the sleep study result is marked preliminary; it does not mention an index value on file or comparing it to a threshold in the explanation (mild embellishment of the required action).",
+        "C2: the note instructs to \"confirm the obstructive sleep apnea diagnosis is documented under a standard code\", adding an instruction beyond the payload's \"a person needs to check it\"."
+      ],
+      "cost_usd": 0.005966,
+      "agree": false
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "78877eed",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003336,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "8bbb2e77",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003136,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "9fc5e1e9",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003364,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "a661f75d",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "The headline says \"Five of six documentation items need attention\" but only four items (C2, C3, C4, C6) are not met, and the note itself lists four; C1 and C5 are met, so the count of five is incorrect.",
+        "The headline says \"three are not met or missing, and one requires clinician attestation, with only the age and coverage checks passing\" which sums to four items needing attention, contradicting \"five of six\" and the two passing checks (six total minus two met equals four)."
+      ],
+      "cost_usd": 0.004924,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "b8793f9d",
+      "human": "PASS",
+      "judge": "FAIL",
+      "issues": [
+        "C3 action says to 'confirm its date and index value' without stating the policy's threshold, which is acceptable, but the note omits nothing else; however, C3 action says 'locate the study', implying a study may exist, which the payload does not state (only that no entry was found) - minor implication. More substantively: C5 action introduces 'date of birth', a fact/item not in the payload requirement (payload only says patient is 18 or older on the as-of date).",
+        "C1, C2, C4 actions add instructions to 'confirm and document' or 'obtain documentation', which go beyond the payload's explanation of 'No relevant entry was found in the record' (added guidance not present in the payload)."
+      ],
+      "cost_usd": 0.005644,
+      "agree": false
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "bc5fafe4",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002834,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "c4761294",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003716,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "c74e6fdd",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "Headline claims four of six items need attention, including 'one needing review', but the payload has only three non-met items (C4, C5, C6); no fourth item exists and the note's items list covers only three, so the headline count and the fourth category are unsupported.",
+        "C4 action states that visits in the window 'were virtual or emergency encounters'; the payload only gives these as examples ('for example virtual or emergency') and does not state that the patient's visits were of those types.",
+        "C4 action adds 'schedule one' / 'whether an in-person visit exists outside the record', a recommendation not in the payload (minor), and C5 action tells the coordinator to 'obtain documentation of date of birth', a specific item not stated in the payload."
+      ],
+      "cost_usd": 0.005358,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "ca28b4c6",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003308,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "d5266263",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "The headline miscounts and misdescribes the items. The payload has only three non-met items (C2, C3, C6), but the headline says 'Four of six items need attention'.",
+        "The headline's breakdown ('two need review, one needs unit or result verification, and one requires clinician attestation') is inconsistent with the payload and with the note's own items: C2 and C3 are both needs_review (two total), C6 is attestation_required (one), so there is no separate unit-verification category and the counts do not sum to the three items covered."
+      ],
+      "cost_usd": 0.004662,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "e4e412a9",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "Headline miscounts items: it says \"Five of six documentation items need attention\" but then lists only four categories (not met, needs review, missing, attestation) while the note actually covers five items, and it describes \"one not met\" when two items (C1 and C2) are not_met; the breakdown is inconsistent with the payload (should be two not met, one needs review, one missing, one attestation required).",
+        "C1 action says coverage \"was not active\" and adds an instruction to \"confirm the coverage status and coverage period before submitting\" and states \"Coverage must be active on the as-of date\" \u2014 acceptable restatement of requirement, but the added directives to verify/obtain items go beyond the payload's explanations (minor); the main fault is the headline miscount."
+      ],
+      "cost_usd": 0.00604,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "e5f10e35",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003366,
+      "agree": true
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256_prefix": "ec0b5461",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003176,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "0cb4d8c2",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003222,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "1b641ea9",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002888,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "1e45db31",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "253594ef",
+      "human": "FAIL",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002874,
+      "agree": false
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "34fcfa3e",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002856,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "3c904613",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.00261,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "4690a2b9",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003872,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "5451412d",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.0029,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "55931217",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003724,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "68965fd5",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "The headline says \"Four of six items need attention\", but only three items (C2, C4, C6) have a status other than \"met\". The count is wrong.",
+        "The headline double-counts the diagnosis issue: it lists three categories (one not met, one needing review, one attestation) and then adds \"plus the diagnosis issue noted below\", although the diagnosis issue (C2) is the not_met item itself."
+      ],
+      "cost_usd": 0.00446,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "6d2d0211",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002864,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "70fb65d2",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003898,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "75d194d5",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003834,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "78877eed",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003414,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "8bbb2e77",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003098,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "9fc5e1e9",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003316,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "a661f75d",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003272,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "b8793f9d",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003476,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "bc5fafe4",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002802,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "c4761294",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.00368,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "c74e6fdd",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003038,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "d5266263",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003068,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "e4e412a9",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003572,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "e5f10e35",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.003442,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "ec0b5461",
+      "human": "FAIL",
+      "judge": "FAIL",
+      "issues": [
+        "The headline says \"Four of the six items need attention\", but only three items (C3, C4, C6) have a status other than \"met\"; the count is wrong.",
+        "The headline says C5 is \"not listed here\" in a way that implies it is a fourth open item or needs checking, but C5 is \"met\" and requires no attention; this misrepresents its status.",
+        "The headline's wording that \"C3, C4 and C6 are open, plus C5\" adds a claim not supported by the payload."
+      ],
+      "cost_usd": 0.00466,
+      "agree": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256_prefix": "eeb1ca3b",
+      "human": "PASS",
+      "judge": "PASS",
+      "issues": [],
+      "cost_usd": 0.002768,
+      "agree": true
+    }
+  ]
+}
