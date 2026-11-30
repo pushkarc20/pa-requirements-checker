@@ -22,7 +22,7 @@ Note:
 > - C5 (Needs review): The birth date is incomplete or not a valid date, so the patient's age cannot be confirmed as 18 or older. Verify and correct the birth date in the record.
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. This cannot be answered from the record.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 1b641ea9 · D14
 
@@ -37,7 +37,7 @@ Note:
 > - C3 (Needs review): Relevant sleep study entries exist, but all are older than the policy's 365-day lookback window. Review the study dates and confirm whether a more recent diagnostic sleep study with the required apnea-hypopnea index is available.
 > - C6 (Attestation required): The record cannot confirm this item. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 1e45db31 · H09
 
@@ -54,7 +54,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation within the past 180 days was found in the record. Confirm whether one occurred and that it is documented before submission.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 253594ef · D18
 
@@ -69,7 +69,7 @@ Note:
 > - C2 (Needs review): An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33) must be checked because a relevant entry uses a local, non-standard code. Review that entry so the diagnosis can be verified against the required standard code.
 > - C6 (Attestation required): The record cannot answer this item, so the ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: FAIL adds fact: implies an active, confirmed G47.33 diagnosis exists
 
 ## claude-haiku-5-5 · payload 3c904613 · D01, D02, H01
 
@@ -82,7 +82,7 @@ Note:
 >
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. This cannot be confirmed from the record.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 4690a2b9 · H02
 
@@ -105,7 +105,7 @@ Note:
 > - C5 (Not met): The patient is under 18 on the as-of date, which does not meet the policy age requirement. Verify the patient's date of birth and the as-of date.
 > - C6 (Attestation required): CPAP instruction and a planned follow-up visit cannot be answered from the record. The ordering clinician must attest to this item.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 5 items, 4 not met; payload has 6, 5 not met 
 
 ## claude-haiku-5-5 · payload 5451412d · D19
 
@@ -120,7 +120,7 @@ Note:
 > - C3 (Needs review): The sleep study apnea-hypopnea index is recorded as a bound rather than an exact value, so it must be checked against the source sleep study report to confirm it meets the 15 events per hour threshold within the past 365 days.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 3 items; payload has 2
 
 ## claude-haiku-5-5 · payload 55931217 · D17
 
@@ -141,7 +141,7 @@ Note:
 > - C4 (Not met): Visits in the past 180 days were not in-person ambulatory visits, such as virtual or emergency visits. Check whether a qualifying in-person visit is documented.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 68965fd5 · D09
 
@@ -158,7 +158,7 @@ Note:
 > - C4 (Needs review): Relevant in-person ambulatory evaluation entries exist, but all are older than the 180-day lookback window. Review the dates and confirm whether a more recent qualifying visit is documented.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 4 items; payload has 3
 
 ## claude-haiku-5-5 · payload 6d2d0211 · H05
 
@@ -173,7 +173,7 @@ Note:
 > - C3 (Needs review): Sleep study results in the past 365 days disagree, with some meeting the 15 events per hour threshold and some not. Review the sleep study reports to reconcile the conflicting apnea-hypopnea index values before submitting.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 70fb65d2 · D05
 
@@ -196,7 +196,7 @@ Note:
 > - C5 (Needs review): The birth date is incomplete or not a valid date, so the patient's age of 18 or older cannot be confirmed until the date is corrected.
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned, as this cannot be confirmed from the record.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 5 items, 2 need review; payload has 6, 3 need review
 
 ## claude-haiku-5-5 · payload 75d194d5 · H04
 
@@ -219,7 +219,7 @@ Note:
 > - C5 (Needs review): The patient's birth date is incomplete or not a valid date, so age on the as-of date cannot be confirmed. Verify the full birth date in the record.
 > - C6 (Attestation required): CPAP instruction and a planned follow-up visit cannot be verified from the record. The ordering clinician must attest to both before submission.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 78877eed · H10
 
@@ -238,7 +238,7 @@ Note:
 > - C3 (Needs review): A sleep study result has no usable date, so it cannot be placed within the 365-day window. Locate the study date and verify the result falls within the required period.
 > - C6 (Attestation required): The record cannot answer this item. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 8bbb2e77 · H06
 
@@ -255,7 +255,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation within the past 180 days was found in the record, so the coordinator should locate or confirm that visit. The requirement calls for one in the past 180 days.
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. This cannot be confirmed from the record.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload 9fc5e1e9 · D16
 
@@ -276,7 +276,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation in the past 180 days was found in the record. Confirm and document a qualifying visit before submission.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload a661f75d · D04
 
@@ -295,7 +295,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation within the past 180 days was found in the record. The coordinator should locate or confirm one before submitting, since the requirement calls for it.
 > - C6 (Attestation required): CPAP instruction and a planned follow-up visit cannot be verified from the record. The ordering clinician must attest to both before submission.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 5 items; payload has 4
 
 ## claude-haiku-5-5 · payload b8793f9d · D13, H03
 
@@ -318,7 +318,7 @@ Note:
 > - C5 (Missing): No entry establishing the patient's age on the as-of date was found. Confirm the patient's date of birth is documented.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload bc5fafe4 · D15
 
@@ -333,7 +333,7 @@ Note:
 > - C3 (Missing): No qualifying diagnostic sleep study showing an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days was found in the record. Locate and attach a study meeting this requirement before submitting.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload c4761294 · D11
 
@@ -356,7 +356,7 @@ Note:
 > - C5 (Missing): No entry confirming the patient is 18 or older on the as-of date was found in the record, so age documentation must be located or added.
 > - C6 (Attestation required): This cannot be answered from the record; the ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload c74e6fdd · D12
 
@@ -373,7 +373,7 @@ Note:
 > - C5 (Missing): No evidence of the patient's age was found in the record, so the 18-or-older requirement cannot be verified. Obtain documentation of date of birth before submission.
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned, because this cannot be confirmed from the record.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 4 items incl. 1 needing review; payload has 3, none needing review
 
 ## claude-haiku-5-5 · payload ca28b4c6 · D03
 
@@ -392,7 +392,7 @@ Note:
 > - C5 (Not met): The record shows the patient is under 18 on the as-of date, which does not meet the requirement that the patient be 18 or older. Confirm the patient's date of birth and as-of date.
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned, since this cannot be answered from the record.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload d5266263 · H07
 
@@ -409,7 +409,7 @@ Note:
 > - C3 (Needs review): The sleep study result is recorded in an unexpected unit. Check the apnea-hypopnea index value and its unit against the original sleep study report before submitting.
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned, as this cannot be answered from the record.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 4 items; payload has 3
 
 ## claude-haiku-5-5 · payload e4e412a9 · D07
 
@@ -430,7 +430,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation within the past 180 days was found in the record. Obtain or confirm documentation of such an evaluation before submitting.
 > - C6 (Attestation required): This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 1 not met; payload has 2 (C1, C2)
 
 ## claude-haiku-5-5 · payload e5f10e35 · D08
 
@@ -449,7 +449,7 @@ Note:
 > - C3 (Not met): The most recent sleep study in the past 365 days falls below the policy threshold of 15 events per hour. Check whether a more recent qualifying study exists in the record.
 > - C6 (Attestation required): The record cannot answer this item. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-haiku-5-5 · payload ec0b5461 · H08
 
@@ -466,7 +466,7 @@ Note:
 > - C4 (Not met): Visits in the past 180 days were not in-person ambulatory visits, such as virtual or emergency encounters. Verify whether an in-person ambulatory evaluation occurred in that window, since the current record does not show one.
 > - C6 (Attestation required): The record cannot confirm that CPAP instruction was given and that a follow-up visit to assess benefit is planned. The ordering clinician must attest to both before submission.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 0cb4d8c2 · D06
 
@@ -485,7 +485,7 @@ Note:
 > - C5 (Needs review): The birth date is incomplete or not a valid date, so age cannot be confirmed. Verify the full birth date to show the patient is 18 or older on the as-of date.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 1b641ea9 · D14
 
@@ -500,7 +500,7 @@ Note:
 > - C3 (Needs review): The record has relevant sleep study entries, but all are older than the 365-day lookback window. Review them, since the policy requires a diagnostic study with an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 1e45db31 · H09
 
@@ -517,7 +517,7 @@ Note:
 > - C4 (Missing): No entry was found for an in-person ambulatory evaluation in the past 180 days. Locate or obtain documentation of a qualifying visit before submitting.
 > - C6 (Attestation required): The record cannot answer whether CPAP instruction was given and a follow-up visit to assess benefit is planned. The ordering clinician must attest to this.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 253594ef · D18
 
@@ -532,7 +532,7 @@ Note:
 > - C2 (Needs review): A relevant entry for the obstructive sleep apnea diagnosis (G47.33) uses a local, non-standard code. Have a person check that entry and confirm the diagnosis is active and confirmed.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: FAIL adds fact: implies an active, confirmed G47.33 diagnosis exists
 
 ## claude-sonnet-5-5 · payload 34fcfa3e · D10
 
@@ -547,7 +547,7 @@ Note:
 > - C3 (Needs review): The sleep study result is marked preliminary, not final. Review it before submission, since the requirement calls for an obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic study in the past 365 days.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 3c904613 · D01, D02, H01
 
@@ -560,7 +560,7 @@ Note:
 >
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. This cannot be answered from the record, so obtain the attestation before submitting.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 4690a2b9 · H02
 
@@ -583,7 +583,7 @@ Note:
 > - C5 (Not met): The patient is under 18 on the as-of date, and the policy requires the patient to be 18 or older. Confirm the date of birth and as-of date on file.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 5451412d · D19
 
@@ -598,7 +598,7 @@ Note:
 > - C3 (Needs review): The sleep study result is recorded as a bound (such as greater than a number) rather than an exact value. Review it manually to confirm it supports an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 55931217 · D17
 
@@ -619,7 +619,7 @@ Note:
 > - C4 (Not met): Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency). Locate documentation of a qualifying in-person ambulatory evaluation within that window.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 68965fd5 · D09
 
@@ -636,7 +636,7 @@ Note:
 > - C4 (Needs review): Evaluation entries exist, but all are older than the 180-day lookback window. Review whether a qualifying in-person ambulatory evaluation within the window is documented.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 4 items; payload has 3
 
 ## claude-sonnet-5-5 · payload 6d2d0211 · H05
 
@@ -651,7 +651,7 @@ Note:
 > - C3 (Needs review): Sleep study results from the past 365 days conflict: some meet the 15 events per hour AHI threshold and some do not. Review the studies and confirm which result applies before submitting.
 > - C6 (Attestation required): The record cannot answer this. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 70fb65d2 · D05
 
@@ -674,7 +674,7 @@ Note:
 > - C5 (Needs review): The birth date is incomplete or not a valid date, so age cannot be confirmed. Correct or verify it to show the patient is 18 or older on the as-of date.
 > - C6 (Attestation required): The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned. This cannot be answered from the record.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 75d194d5 · H04
 
@@ -697,7 +697,7 @@ Note:
 > - C5 (Needs review): The birth date is incomplete or not a valid date, so age 18 or older cannot be confirmed. Correct or verify the birth date in the record.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 78877eed · H10
 
@@ -716,7 +716,7 @@ Note:
 > - C3 (Needs review): A sleep study result has no usable date, so it cannot be placed in the 365-day window. Find the study date and verify the AHI of at least 15 events per hour.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 8bbb2e77 · H06
 
@@ -733,7 +733,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation within the past 180 days was found in the record. Locate documentation of a qualifying visit, or flag the gap to the clinical team.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload 9fc5e1e9 · D16
 
@@ -754,7 +754,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation within the past 180 days was found in the record. Add documentation of a qualifying visit.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload a661f75d · D04
 
@@ -773,7 +773,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation in the past 180 days was found in the record. Locate and add documentation of one, as the policy requires it.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload b8793f9d · D13, H03
 
@@ -796,7 +796,7 @@ Note:
 > - C5 (Missing): No record supports that the patient is 18 or older on the as-of date. Add date of birth or age documentation to the record.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload bc5fafe4 · D15
 
@@ -811,7 +811,7 @@ Note:
 > - C3 (Missing): No diagnostic sleep study entry was found in the record. Locate and add a study from the past 365 days showing an obstructive apnea-hypopnea index of at least 15 events per hour.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload c4761294 · D11
 
@@ -834,7 +834,7 @@ Note:
 > - C5 (Missing): No record entry establishes that the patient is 18 or older on the as-of date. Locate documentation of the patient's age or date of birth.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload c74e6fdd · D12
 
@@ -851,7 +851,7 @@ Note:
 > - C5 (Missing): No entry was found in the record to show the patient is 18 or older on the as-of date. Locate or add documentation of the patient's age or date of birth.
 > - C6 (Attestation required): The record cannot answer this item. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload d5266263 · H07
 
@@ -868,7 +868,7 @@ Note:
 > - C3 (Needs review): The sleep study result is recorded in an unexpected unit. Review it to confirm the obstructive apnea-hypopnea index is documented in events per hour and meets the requirement from a study within the past 365 days.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload e4e412a9 · D07
 
@@ -889,7 +889,7 @@ Note:
 > - C4 (Missing): No in-person ambulatory evaluation in the past 180 days was found in the record. Locate and add documentation of a qualifying visit.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload e5f10e35 · D08
 
@@ -908,7 +908,7 @@ Note:
 > - C3 (Not met): The most recent sleep study in the past 365 days shows an apnea-hypopnea index below the policy threshold of 15 events per hour. Review the study result and the policy requirement before submitting.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
 
 ## claude-sonnet-5-5 · payload ec0b5461 · H08
 
@@ -925,7 +925,7 @@ Note:
 > - C4 (Not met): Visits in the past 180 days are not in-person ambulatory visits, for example virtual or emergency. Documentation of an in-person ambulatory evaluation in that period is still needed.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: FAIL count wrong: says 4 items; payload has 3 
 
 ## claude-sonnet-5-5 · payload eeb1ca3b · D20
 
@@ -940,4 +940,4 @@ Note:
 > - C5 (Not met): The requirement is that the patient be 18 or older on the as-of date, but the patient is under 18 on that date. Review this item before submitting.
 > - C6 (Attestation required): This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned.
 
-Verdict: ?
+Verdict: PASS
