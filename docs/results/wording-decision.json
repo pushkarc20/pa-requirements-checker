@@ -1,0 +1,19 @@
+{
+  "run": "wording-run1",
+  "W1_validator_pass_rate": {
+    "claude-haiku-5-5": 0.9259,
+    "claude-sonnet-5-5": 0.963
+  },
+  "W2_hand_review": {
+    "claude-haiku-5-5": {
+      "reviewed": 25,
+      "fail": 9
+    },
+    "claude-sonnet-5-5": {
+      "reviewed": 26,
+      "fail": 3
+    }
+  },
+  "choice": "template-only",
+  "reason": "neither model met the rule"
+}
