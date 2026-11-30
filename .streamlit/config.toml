@@ -1,0 +1,6 @@
+# Local-only demo (D-009): listen on this Mac only, and send no usage statistics.
+[server]
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false

@@ -250,3 +250,37 @@ Limits (stated with the result)
 
 Cost
 - One Sonnet call per reviewed note; estimated well under $1 at D-005 prices.
+
+## D-009: Local demo app with an off-by-default AI panel (2026-11-30)
+
+Context
+- Step 8 of the plan is a local Streamlit app. Wording run 1 chose template-only
+  (docs/EVAL_RESULTS.md). The owner chose to keep the model path visible in the app
+  as a clearly labelled experiment.
+
+Decision
+- Dependency: streamlit==1.67.0 (latest on PyPI, released 2026-11-05; needs Python
+  3.11 or later), as an optional "app" extra so the core package stays small. CI
+  installs it so the UI tests run.
+- Local only: .streamlit/config.toml sets server.address to 127.0.0.1 and turns off
+  usage statistics. Nothing is hosted.
+- Inputs: only the 30 bundled synthetic cases (dev and held-out). There is no file
+  upload, so no other data can enter through the app; the parser still requires the
+  synthetic tag.
+- Default note: the template note, with no model call.
+- Experimental AI panel: shows the exact payload and its SHA-256. The send button
+  stays disabled until the user ticks an approval box tied to that payload and
+  model. generate_note (D-006) enforces the approval, validates the reply and falls
+  back to the template. The panel says the model path was not chosen in evaluation,
+  and it works only when ANTHROPIC_API_KEY is set; the app checks only that the
+  variable exists, never its value.
+- Structure: logic in src/pacheck/app_logic.py, tested without Streamlit; the page
+  (app/streamlit_app.py) only displays. UI tests use Streamlit's AppTest, headless,
+  with no network.
+
+Consequences
+- Showing held-out cases in the app does not affect results: the set is frozen and
+  run 1 is already reported.
+- Each AI send is one live call at D-005 prices (in wording run 1, about $0.0003 per
+  note with Haiku and $0.006 with Sonnet). Notes produced in the app are not
+  evaluation results.
