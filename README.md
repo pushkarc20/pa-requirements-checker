@@ -4,6 +4,8 @@
 
 A provider-side tool that checks a patient record against a payer's prior authorization
 documentation requirements before the request is submitted. Portfolio project.
+For the product story (user, decisions, trade-offs, results), see the
+[case study](docs/CASE_STUDY.md).
 
 > **Synthetic data only.** Every patient is synthetic, and the payer policy is synthetic.
 > Not for clinical, coverage or submission decisions.
@@ -66,9 +68,11 @@ once).** All gates passed on the first and only run. Full results:
 | E6 Byte-identical across two runs | must pass | yes |
 
 The engine is deterministic and implements a written policy, so 100% is the expected
-result. The value of the evaluation is in the hard gates and in what writing the cases
-first exposed: two policy ambiguities and ten unaddressed cases, each resolved away from
-Met and recorded before the run ([docs/DECISIONS.md](docs/DECISIONS.md), D-003 and D-004).
+result. The value of the evaluation is in the hard gates and in what the process
+exposed: writing the held-out cases first found two policy ambiguities (D-003), and
+building the engine surfaced ten cases the policy did not address (D-004). Each was
+resolved away from Met and recorded before the held-out run
+([docs/DECISIONS.md](docs/DECISIONS.md)).
 
 **Wording layer (claude-haiku-5-5 vs claude-sonnet-5-5, 27 payloads).** The decision
 rule was committed before the run: a model ships only with zero hand-review failures.
