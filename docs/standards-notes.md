@@ -86,3 +86,19 @@ S13. Codes used by policy SHP-PA-CPAP-001:
 - DTR 2.2.0 US Core versions supported (seen as 3.1.1 / 6.1 / 7.0 on the 2.1.0 page).
 - ICD-10-CM G47.33 and G47.30 unchanged in the FY 2027 code set (effective
   October 1, 2026).
+
+## Re-checked 2026-11-30 (before the README)
+
+S14. The Da Vinci DTR page still shows 2.2.0 (STU 2.2). The CRD 2.2.1 (STU 2.2) page says
+it is the current published version.
+Sources: https://www.hl7.org/fhir/us/davinci-dtr/en/toc.html ;
+https://hl7.org/fhir/us/davinci-crd/2.2.1/en/
+
+S15. The FY 2027 IPPS final rule (published August 4, 2026) finalized updated standards
+versions that CMS-0062-P had proposed, including CRD 2.2.1, DTR 2.2.0 and PAS 2.2.1,
+effective October 1, 2026. Secondary source only; the rule text was not checked.
+Source: https://www.wedi.org/?p=65665
+
+S16. CMS-0062-P: no source found saying its drug prior authorization provisions are
+final; CMS pages still call it a proposed rule. Final status: still not verified.
+Source: https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-standards-prior-authorization-drugs-proposed-rule-cms-0062-p
