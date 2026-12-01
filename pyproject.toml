@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pa-requirements-checker"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Provider-side prior authorization documentation requirements checker (synthetic data only)"
 requires-python = ">=3.13"
 license = "MIT"

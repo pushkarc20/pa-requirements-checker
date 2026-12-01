@@ -284,3 +284,20 @@ Consequences
 - Each AI send is one live call at D-005 prices (in wording run 1, about $0.0003 per
   note with Haiku and $0.006 with Sonnet). Notes produced in the app are not
   evaluation results.
+
+## D-010: Release 0.1.0, and a SPEC correction on Procedure (2026-12-01)
+
+Context
+- SPEC 4.1 lists Procedure among the resource types read. No item in policy v0.1.1
+  uses Procedure, and the parser built in Step 4 reads only Patient, Coverage,
+  Condition, Observation and Encounter. This was found while writing the README.
+
+Decision
+- The parser stays as built: Procedure is ignored like any other unread resource type
+  (tests/test_parse.py). This entry supersedes SPEC 4.1 on this point; the SPEC text is
+  left as written. The README describes the actual behavior.
+- Release 0.1.0: version set in pyproject.toml and src/pacheck/__init__.py, and the
+  commit that passes CI is tagged v0.1.0.
+
+Consequences
+- No result is affected, because no item reads Procedure.
