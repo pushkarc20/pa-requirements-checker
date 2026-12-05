@@ -80,9 +80,10 @@ S13. Codes used by policy SHP-PA-CPAP-001:
   Source: https://www.findacode.com/loinc/69990-0--apnea-hypopnea-index-24-hour.html
 
 ## Not yet verified
-- CMS-0062-P final status.
-- Exact CRD/DTR/PAS versions CMS recommends for the Prior Authorization API; current
-  PAS version.
+- CMS-0062-P drug prior authorization provisions: no final rule found as of 2026-12-05
+  (S17), but CMS's own rule page was not read in that check.
+- The versions CMS lists as recommended for the Prior Authorization API on its own
+  standards page. ONC's adoption of CRD 2.2.1, DTR 2.2.0 and PAS 2.2.1 is in S18.
 - DTR 2.2.0 US Core versions supported (seen as 3.1.1 / 6.1 / 7.0 on the 2.1.0 page).
 - ICD-10-CM G47.33 and G47.30 unchanged in the FY 2027 code set (effective
   October 1, 2026).
@@ -102,3 +103,25 @@ Source: https://www.wedi.org/?p=65665
 S16. CMS-0062-P: no source found saying its drug prior authorization provisions are
 final; CMS pages still call it a proposed rule. Final status: still not verified.
 Source: https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-standards-prior-authorization-drugs-proposed-rule-cms-0062-p
+
+## Re-checked 2026-12-05
+
+S17. CMS-0062-P (released April 10, 2026): no final rule found in searches on 2026-12-05.
+The newest dated statements found (up to September 21, 2026) still call it a proposed
+rule; secondary sources give June 15, 2026 as the close of comments and October 1, 2027
+as a proposed compliance date for several drug provisions. CMS's own rule page could not
+be opened in this check, so this is "no final rule found", not a confirmed status.
+Sources: https://www.cms.gov/newsroom/fact-sheets/2026-cms-interoperability-standards-prior-authorization-drugs-proposed-rule ;
+https://www.superdial.com/blog/cms-drug-prior-authorization-2026 ;
+https://neolytix.com/articles/cms-0062/
+
+S18. FY 2027 IPPS final rule (CMS-1849-F, published August 4, 2026, 91 Fed. Reg. 49570):
+ONC adopted updated versions of seven HL7 FHIR standards, effective October 1, 2026,
+replacing versions adopted earlier in HTI-4. Versions: Da Vinci CRD 2.2.1, DTR 2.2.0,
+PAS 2.2.1; CARIN IG for Blue Button 2.2.0; Da Vinci PDex US Drug Formulary 2.1.0, PDex
+Plan Net 1.2.0 and CDex 2.1.0. ONC says these provisions were first proposed in
+CMS-0062-P, so the standards-version updates were finalized separately from the drug
+prior authorization provisions. Limits: the source is ONC's fact sheet, which says it is
+not a legal document; the Federal Register rule text was not read.
+Sources: https://healthit.gov/resources/onc-finalizes-the-adoption-of-certain-health-it-standards-in-the-fy2027-cms-ipps-final-rule/ ;
+https://www.gao.gov/products/b-338655
