@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Standards re-check of 2026-12-11 (docs/standards-notes.md S19 to S22): the standards
+  part of CMS-0062 is final as CMS-0062-F, in the FY 2027 IPPS final rule; the drug
+  provisions are still proposed; CMS's recommended-guides page still lists CRD, DTR and
+  PAS 2.0.1 and 2.1.0. README standards bullet corrected to match.
+
 ## 0.1.0 (2026-12-01)
 
 First release. Synthetic data only.

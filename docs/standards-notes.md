@@ -80,10 +80,12 @@ S13. Codes used by policy SHP-PA-CPAP-001:
   Source: https://www.findacode.com/loinc/69990-0--apnea-hypopnea-index-24-hour.html
 
 ## Not yet verified
-- CMS-0062-P drug prior authorization provisions: no final rule found as of 2026-12-05
-  (S17), but CMS's own rule page was not read in that check.
-- The versions CMS lists as recommended for the Prior Authorization API on its own
-  standards page. ONC's adoption of CRD 2.2.1, DTR 2.2.0 and PAS 2.2.1 is in S18.
+- CMS-0062-P drug prior authorization provisions: CMS's own rule page still calls the rule
+  proposed (S22, page last modified 2026-10-08). Whether they were finalized after that
+  date was not checked beyond the searches in S17.
+- The version list in the official Federal Register text of the 45 CFR 170.215 amendments.
+  The header was read (S19); the versions were read only in the unofficial eCFR (S20).
+- Whether PDex 2.1.0 in 170.215(k)(2) was changed by the FY 2027 rule (S20).
 - DTR 2.2.0 US Core versions supported (seen as 3.1.1 / 6.1 / 7.0 on the 2.1.0 page).
 - ICD-10-CM G47.33 and G47.30 unchanged in the FY 2027 code set (effective
   October 1, 2026).
@@ -125,3 +127,35 @@ prior authorization provisions. Limits: the source is ONC's fact sheet, which sa
 not a legal document; the Federal Register rule text was not read.
 Sources: https://healthit.gov/resources/onc-finalizes-the-adoption-of-certain-health-it-standards-in-the-fy2027-cms-ipps-final-rule/ ;
 https://www.gao.gov/products/b-338655
+
+## Re-checked 2026-12-11
+
+S19. FY 2027 IPPS final rule, official text (FR Doc. 2026-15833, 91 Fed. Reg. 49570): the
+header gives two rule numbers, "CMS-1849-F and CMS-0062-F", RINs 0938-AV79 and 0938-AV44,
+and says the regulations are effective October 1, 2026. ONC finalizes updated versions of
+the standards in 45 CFR 170.215(j), (k), (m) and (n), replacing the previously adopted
+versions on the effective date. So the standards part of CMS-0062 is final, as CMS-0062-F;
+S17's "no final rule found" applies only to the drug prior authorization provisions.
+Limits: the section naming each version could not be reached (the fetched copy was cut off
+before it), so the versions come from S20.
+Source: https://www.govinfo.gov/content/pkg/FR-2026-08-04/html/2026-15833.htm
+
+S20. 45 CFR 170.215 in the eCFR (unofficial; up to date as of 2026-12-09): (j) Da Vinci
+CRD 2.2.1, DTR 2.2.0 and PAS 2.2.1 (STU 2.2); (k) CARIN IG for Blue Button 2.2.0, PDex 2.1.0
+and CDex 2.1.0; (m) PDex US Drug Formulary 2.1.0; (n) PDex Plan Net 1.2.0. These paragraphs
+give no expiration dates. The section history cites 91 FR 50367 (August 4, 2026), a page of
+the FY 2027 IPPS final rule. This matches S18. PDex 2.1.0 in (k)(2) is not in S18's list of
+seven, and whether this rule changed it was not checked.
+Source: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-D/part-170/subpart-B/section-170.215
+
+S21. CMS page "APIs and Supporting IGs" (last modified 2026-11-18). For the Prior
+Authorization API it lists as required FHIR R4.0.1, US Core 3.1.1 (expired) and 6.1.0, and
+SMART App Launch 1.0.0 (expired) and 2.0.0. As recommended it lists Da Vinci CRD, DTR and
+PAS STU 2.0.1 and 2.1.0. It does not list CRD 2.2.1, DTR 2.2.0 or PAS 2.2.1 and does not
+mention the FY 2027 IPPS final rule. So the versions ONC adopted (S20) and the versions CMS
+recommends on this page differ. This project models DTR 2.2.0 and CRD 2.2.1 (S14).
+Source: https://www.cms.gov/interoperability/implementation-guides-and-standards/application-programming-interfaces-apis-and-relevant-standards-and-implementation-guides-igs
+
+S22. CMS-0062-P rule page (last modified 2026-10-08): describes the rule only as proposed,
+says the public comment period closed on June 15, 2026, and does not mention a final rule.
+Source: https://www.cms.gov/initiatives/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-standards-prior-authorization-drugs-proposed-rule-cms-0062-p

@@ -166,10 +166,11 @@ Facts and check dates are in [docs/standards-notes.md](docs/standards-notes.md).
   Authorization API, generally from January 1, 2027. Original Medicare is not an
   impacted payer.
 - Da Vinci DTR 2.2.0 and CRD 2.2.1 are the current published versions as of the last check.
-- CMS-0062-P (April 2026) proposes extending prior authorization requirements to drugs.
-  No final rule was found in the December 2026 check. The updated standards versions it
-  proposed (including CRD 2.2.1, DTR 2.2.0 and PAS 2.2.1) were finalized separately in
-  the FY 2027 IPPS final rule, effective October 1, 2026.
+- CMS-0062-P (April 2026) proposes extending prior authorization requirements to drugs;
+  CMS's own page still calls it proposed (checked December 11, 2026). Its standards part
+  was finalized separately, as CMS-0062-F, in the FY 2027 IPPS final rule: ONC adopted
+  CRD 2.2.1, DTR 2.2.0 and PAS 2.2.1, effective October 1, 2026. CMS's recommended-guides
+  page for the Prior Authorization API still lists the 2.0.1 and 2.1.0 versions.
 
 ## How it was built
 
