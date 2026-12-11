@@ -301,3 +301,44 @@ Decision
 
 Consequences
 - No result is affected, because no item reads Procedure.
+
+## D-011: Validator v2 (headline counts) and wording run 2, fixed before any code (2026-12-11)
+
+Context
+- In run 1, 10 of the 12 hand-review failures were wrong counts in the headline, written
+  as words ("Four of six items need attention" when three did). The validator checks
+  numbers written as digits, and it allows any digit from 0 to 6 anywhere, so the same
+  error written in digits would also pass.
+- Project A (eob-explainer, commit 654cdc9) closed a similar gap by rejecting money
+  written in words. That approach does not fit here: a count written in words is fine;
+  the problem is a wrong count.
+
+Decision
+- Validator v2 adds one check on the headline. Counts written as words (zero to twelve)
+  or as digits are read, ignoring item IDs such as C4, and compared with the payload:
+  - "N of M" or "N out of M": N must equal the number of items needing attention, and M
+    the total number of items.
+  - Otherwise, a count that starts the headline must equal the number of items needing
+    attention.
+  - A count followed within two words by a status (missing; review; attest or
+    attestation; not met or unmet) must equal the number of items with that status.
+  Every existing rule stays.
+- Action texts are not count-checked: there, words such as "one" are usually not counts
+  ("at least one sleep study"), and checking them would reject correct notes.
+- Run 2 follows D-007, with its own files (wording-run2.json, wording-review-run2.md,
+  wording-decision-run2.json); the run-1 files are not touched. The script refuses if a
+  run-2 file exists, if the payload SHA-256 differs, or if the git tree is not clean.
+  Model IDs, prices and API behavior are re-checked in current docs before the run.
+- Hand review as in run 1: the same rubric and order (claude-haiku-5-5 first;
+  claude-sonnet-5-5 only if Haiku does not qualify). The sheet names the model, as in
+  run 1, so both runs are reviewed the same way.
+- Replay and run-2 rules: EVAL_PLAN section 10.
+
+Limits (stated with the result)
+- The check reads count patterns, not meaning: "all six items", or a count phrased in a
+  way it does not recognize, is not checked.
+- Same payloads as run 1, and v2 was designed with the run-1 notes in view. One
+  reviewer, who is also the author.
+
+Cost
+- About $0.17, the cost of run 1's comparison at D-005 prices. No judge.

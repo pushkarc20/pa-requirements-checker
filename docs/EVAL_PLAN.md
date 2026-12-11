@@ -98,3 +98,26 @@ and say so. Model IDs and API behavior are re-verified before the run.
   policy, not real-world performance.
 - Deterministic engine: high accuracy is expected; the value of the evaluation is in
   the hard gates and in catching spec ambiguities.
+
+## 10. Validator v2 and wording run 2: decision rules, fixed before any code (2026-12-11)
+Why: run 1 showed that the validator missed wrong counts in the headline (10 of the 12
+hand-review failures; docs/EVAL_RESULTS.md). Run 1 stays as reported. Details: D-011.
+
+Replay: validator v2 on the saved run-1 notes, with no model calls.
+| ID | Metric | Rule |
+|----|--------|------|
+| V1 | Run-1 notes failed in hand review for a wrong count (10: Haiku H02, D19, D09, D05, D04, D12, H07, D07; Sonnet D09, H08) that v2 rejects | must be 10/10 |
+| V2 | Run-1 notes passed in hand review (39) that v2 rejects | must be 0 |
+| V3 | Template note passes v2, for all 27 payloads | must be 27/27 |
+| V4 | The two added-fact failures (D18, both models) that v2 rejects | reported; not expected |
+The replay is not independent evidence: v2 is designed with these notes in view. If V1,
+V2 or V3 fails, v2 is fixed and the replay repeated; every replay is reported. Run 2
+starts only after a replay passes.
+
+Run 2: new model calls.
+- The same 27 payloads (docs/results/wording-payloads.json, SHA-256 unchanged), the same
+  prompt, models and settings (D-005), and validator v2. One run per model.
+- Metrics W1 to W4 and the model-choice rule are those of section 8, unchanged. Because
+  v2 rejects wrong counts, such errors now lower W1 instead of reaching hand review.
+- No LLM judge in run 2; W5 is not measured.
+- Run 2 is reported next to run 1 and never replaces it.
