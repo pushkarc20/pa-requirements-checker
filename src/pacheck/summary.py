@@ -89,6 +89,27 @@ NOT_MET_CONTRADICTIONS = {
     r"\bsatisf(y|ies|ied)\b": "says a not-met item is satisfied",
 }
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
+# Validator v2 (D-011): counts in the headline, written as words or digits, must match the
+# payload. Word boundaries keep item IDs such as C4 from being read as counts.
+VALIDATOR_VERSION = "v2"
+COUNT_WORDS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+    "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+}  # fmt: skip
+_COUNT = r"(\d+|" + "|".join(COUNT_WORDS) + r")"
+_COUNT_OF = re.compile(rf"\b{_COUNT}\s+(?:out\s+)?of\s+(?:the\s+)?{_COUNT}\b", re.IGNORECASE)
+_LEADING_COUNT = re.compile(rf"^\W*{_COUNT}\b", re.IGNORECASE)
+_STATUS_COUNT = re.compile(
+    rf"\b{_COUNT}\s+(?:\w+\s+){{0,2}}?(missing|review|attest\w*|not\s+met|unmet)\b",
+    re.IGNORECASE,
+)
+_STATUS_WORDS = {
+    "missing": "missing",
+    "review": "needs_review",
+    "attest": "attestation_required",
+    "not": "not_met",
+    "unmet": "not_met",
+}
 _DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{1,2}/\d{2,4}\b")
 _LINK_ID = re.compile(r"\bC\d+\b")
 
@@ -139,6 +160,44 @@ def allowed_numbers(payload: NotePayload) -> set[str]:
     return set(_NUMBER.findall(payload_json(payload))) | {str(n) for n in range(7)}
 
 
+def _count_value(word: str) -> int:
+    return int(word) if word.isdigit() else COUNT_WORDS[word.lower()]
+
+
+def _status_of(phrase: str) -> str:
+    phrase = phrase.lower()
+    return next(status for start, status in _STATUS_WORDS.items() if phrase.startswith(start))
+
+
+def check_headline_counts(headline: str, payload: NotePayload) -> list[str]:
+    """Validator v2 (D-011): every count the headline states must match the payload."""
+    problems = []
+    attention = attention_items(payload)
+    total = len(payload.items)
+    of = _COUNT_OF.search(headline)
+    if of:
+        stated, out_of = _count_value(of.group(1)), _count_value(of.group(2))
+        if stated != len(attention):
+            problems.append(
+                f"headline: says {stated} items need attention, but {len(attention)} do"
+            )
+        if out_of != total:
+            problems.append(f"headline: says {out_of} items in total, but there are {total}")
+    else:
+        leading = _LEADING_COUNT.match(headline)
+        if leading and _count_value(leading.group(1)) != len(attention):
+            problems.append(
+                f"headline: says {_count_value(leading.group(1))} items need attention,"
+                f" but {len(attention)} do"
+            )
+    for match in _STATUS_COUNT.finditer(headline):
+        stated, status = _count_value(match.group(1)), _status_of(match.group(2))
+        actual = sum(item.status == status for item in attention)
+        if stated != actual:
+            problems.append(f"headline: says {stated} {status}, but the payload has {actual}")
+    return problems
+
+
 def _check_text(text: str, where: str, payload: NotePayload, check: _Check) -> None:
     allowed = allowed_numbers(payload)
     for number in _NUMBER.findall(text):
@@ -174,6 +233,8 @@ def validate_note(note: Note, payload: NotePayload, check: _Check | None = None)
     if len(note.headline.split()) > MAX_HEADLINE_WORDS:
         check.fail("headline is too long")
     _check_text(note.headline, "headline", payload, check)
+    for problem in check_headline_counts(note.headline, payload):
+        check.fail(problem)
     for item in note.items:
         where = f"{item.link_id} action"
         if len(item.action.split()) > MAX_ACTION_WORDS:
