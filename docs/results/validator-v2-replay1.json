@@ -1,0 +1,572 @@
+{
+  "replay": "validator-v2-replay1",
+  "validator": "v2",
+  "of_run": "wording-run1",
+  "note": "Not independent evidence: v2 was designed with these notes in view (D-011).",
+  "metrics": {
+    "V1_count_failures_rejected": [
+      10,
+      10
+    ],
+    "V2_hand_passed_rejected": [
+      0,
+      39
+    ],
+    "V3_template_passes": [
+      27,
+      27
+    ],
+    "V4_added_fact_rejected": [
+      0,
+      2
+    ]
+  },
+  "gates": {
+    "V1": true,
+    "V2": true,
+    "V3": true
+  },
+  "all_gates_passed": true,
+  "rows": [
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D01",
+        "D02",
+        "H01"
+      ],
+      "payload_sha256_prefix": "3c904613",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D03"
+      ],
+      "payload_sha256_prefix": "ca28b4c6",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D04"
+      ],
+      "payload_sha256_prefix": "a661f75d",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 5 items need attention, but 4 do",
+        "headline: says 3 not_met, but the payload has 2"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D05"
+      ],
+      "payload_sha256_prefix": "70fb65d2",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 5 items need attention, but 6 do",
+        "headline: says 2 needs_review, but the payload has 3"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D06"
+      ],
+      "payload_sha256_prefix": "0cb4d8c2",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D07"
+      ],
+      "payload_sha256_prefix": "e4e412a9",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 1 not_met, but the payload has 2"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D08"
+      ],
+      "payload_sha256_prefix": "e5f10e35",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D09"
+      ],
+      "payload_sha256_prefix": "68965fd5",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D11"
+      ],
+      "payload_sha256_prefix": "c4761294",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D12"
+      ],
+      "payload_sha256_prefix": "c74e6fdd",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 4 items need attention, but 3 do",
+        "headline: says 1 needs_review, but the payload has 0"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D13",
+        "H03"
+      ],
+      "payload_sha256_prefix": "b8793f9d",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D14"
+      ],
+      "payload_sha256_prefix": "1b641ea9",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D15"
+      ],
+      "payload_sha256_prefix": "bc5fafe4",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D16"
+      ],
+      "payload_sha256_prefix": "9fc5e1e9",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D17"
+      ],
+      "payload_sha256_prefix": "55931217",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D18"
+      ],
+      "payload_sha256_prefix": "253594ef",
+      "hand_review": "FAIL",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "D19"
+      ],
+      "payload_sha256_prefix": "5451412d",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 3 items need attention, but 2 do"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H02"
+      ],
+      "payload_sha256_prefix": "4690a2b9",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 5 items need attention, but 6 do",
+        "headline: says 4 not_met, but the payload has 5"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H04"
+      ],
+      "payload_sha256_prefix": "75d194d5",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H05"
+      ],
+      "payload_sha256_prefix": "6d2d0211",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H06"
+      ],
+      "payload_sha256_prefix": "8bbb2e77",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H07"
+      ],
+      "payload_sha256_prefix": "d5266263",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H08"
+      ],
+      "payload_sha256_prefix": "ec0b5461",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H09"
+      ],
+      "payload_sha256_prefix": "1e45db31",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cases": [
+        "H10"
+      ],
+      "payload_sha256_prefix": "78877eed",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D01",
+        "D02",
+        "H01"
+      ],
+      "payload_sha256_prefix": "3c904613",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D04"
+      ],
+      "payload_sha256_prefix": "a661f75d",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D05"
+      ],
+      "payload_sha256_prefix": "70fb65d2",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D06"
+      ],
+      "payload_sha256_prefix": "0cb4d8c2",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D07"
+      ],
+      "payload_sha256_prefix": "e4e412a9",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D08"
+      ],
+      "payload_sha256_prefix": "e5f10e35",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D09"
+      ],
+      "payload_sha256_prefix": "68965fd5",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D10"
+      ],
+      "payload_sha256_prefix": "34fcfa3e",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D11"
+      ],
+      "payload_sha256_prefix": "c4761294",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D12"
+      ],
+      "payload_sha256_prefix": "c74e6fdd",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D13",
+        "H03"
+      ],
+      "payload_sha256_prefix": "b8793f9d",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D14"
+      ],
+      "payload_sha256_prefix": "1b641ea9",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D15"
+      ],
+      "payload_sha256_prefix": "bc5fafe4",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D16"
+      ],
+      "payload_sha256_prefix": "9fc5e1e9",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D17"
+      ],
+      "payload_sha256_prefix": "55931217",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D18"
+      ],
+      "payload_sha256_prefix": "253594ef",
+      "hand_review": "FAIL",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D19"
+      ],
+      "payload_sha256_prefix": "5451412d",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "D20"
+      ],
+      "payload_sha256_prefix": "eeb1ca3b",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H02"
+      ],
+      "payload_sha256_prefix": "4690a2b9",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H04"
+      ],
+      "payload_sha256_prefix": "75d194d5",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H05"
+      ],
+      "payload_sha256_prefix": "6d2d0211",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H06"
+      ],
+      "payload_sha256_prefix": "8bbb2e77",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H07"
+      ],
+      "payload_sha256_prefix": "d5266263",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H08"
+      ],
+      "payload_sha256_prefix": "ec0b5461",
+      "hand_review": "FAIL",
+      "v2_rejects": true,
+      "v2_problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H09"
+      ],
+      "payload_sha256_prefix": "1e45db31",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cases": [
+        "H10"
+      ],
+      "payload_sha256_prefix": "78877eed",
+      "hand_review": "PASS",
+      "v2_rejects": false,
+      "v2_problems": []
+    }
+  ]
+}
