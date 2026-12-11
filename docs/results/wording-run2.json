@@ -1,0 +1,2241 @@
+{
+  "run": "wording-run2",
+  "git_commit": "d0dc4416f9f95b25ea0112504d21a3df675c812b",
+  "validator": "v2",
+  "payloads_sha256": "3846cad88a5e967baeb799fabb4fb3b5ffaa024a6578ca627c4b452d9c5e604c",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "summary": {
+    "claude-haiku-5-5": {
+      "payloads": 27,
+      "replies": 27,
+      "api_failures": 0,
+      "W1_validator_pass_rate": 0.5926,
+      "W3_fallback_correct": true,
+      "W4_total_cost_usd": 0.00512,
+      "W4_mean_seconds": 2.31
+    },
+    "claude-sonnet-5-5": {
+      "payloads": 27,
+      "replies": 27,
+      "api_failures": 0,
+      "W1_validator_pass_rate": 0.8148,
+      "W3_fallback_correct": true,
+      "W4_total_cost_usd": 0.136836,
+      "W4_mean_seconds": 2.83
+    }
+  },
+  "records": [
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "3c9046134076a3743a461659cce639bc8a2fb4213a9d85d8e76f563eaab4ac68",
+      "cases": [
+        "D01",
+        "D02",
+        "H01"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "One item needs attention before submission: the ordering clinician must attest to CPAP instruction and a planned follow-up visit.",
+        "items": [
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. This cannot be confirmed from the record."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1418,
+      "output_tokens": 130,
+      "cost_usd": 0.0002068,
+      "seconds": 2.64
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "ca28b4c627634ee55df4b0e88751f52465590c44c02de4931ec267b88bd64a6f",
+      "cases": [
+        "D03"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Four of six items need attention before submission: two are not met, one is missing, and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date, because it is cancelled, draft, or outside the coverage period. Verify current coverage status before submitting."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record. Locate or confirm such an evaluation before submitting."
+          },
+          {
+            "link_id": "C5",
+            "status": "not_met",
+            "action": "The patient is under 18 on the as-of date, which does not meet the age requirement of 18 or older. Confirm the patient's date of birth and the as-of date."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The CPAP instruction and planned follow-up visit cannot be answered from the record. The ordering clinician must attest to both before submission."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1486,
+      "output_tokens": 329,
+      "cost_usd": 0.0003131,
+      "seconds": 2.67
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "a661f75d01b684db5600238aef2f27d02c85de460992fca4dc4a90a04f1f99e2",
+      "cases": [
+        "D04"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Four of six documentation items need attention before submission: C2, C3, C4 and C6.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed. Verify the diagnosis status and confirmation in the record before submitting."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study in the past 365 days is below the 15 events per hour threshold. Confirm whether a more recent qualifying sleep study exists before submitting."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation in the past 180 days was found in the record. Locate or obtain this documentation before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "CPAP instruction and a planned follow-up visit cannot be confirmed from the record. The ordering clinician must attest to this before submission."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1516,
+      "output_tokens": 320,
+      "cost_usd": 0.00031160000000000004,
+      "seconds": 2.21
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "70fb65d2986d367c26f1e54eaccdc2cfb635dd556f3637b29ec4ae62f69c1350",
+      "cases": [
+        "D05"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 5 items need attention, but 6 do",
+        "headline: says 2 needs_review, but the payload has 3"
+      ],
+      "note": {
+        "headline": "6 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "A relevant entry uses a local, non-standard code, so a person needs to check it."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "A relevant entry uses a local, non-standard code, so a person needs to check it."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C5",
+            "status": "needs_review",
+            "action": "The birth date is incomplete or not a valid date, so age cannot be confirmed."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.89
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "0cb4d8c2ce647dca425151356e2aa51d328a6b55b29e53fe07a0decbc00a05d3",
+      "cases": [
+        "D06"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Four of six items need attention before submission: one missing, two needing review, and one requiring clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "missing",
+            "action": "No relevant record of active coverage with Synthetic Health Plan was found on the as-of date. Confirm and document the patient's active coverage before submitting."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study entry has no numeric value, so the apnea-hypopnea index cannot be read. Check the source sleep study report for the event-per-hour value and confirm it falls within the past 365 days."
+          },
+          {
+            "link_id": "C5",
+            "status": "needs_review",
+            "action": "The birth date is incomplete or not a valid date, so the patient's age cannot be confirmed. Verify the full birth date against the source record before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1466,
+      "output_tokens": 358,
+      "cost_usd": 0.0003256,
+      "seconds": 3.69
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "e4e412a9e4ff6f59fa6246824958c0825c0ea9ae40d3ec0325a1f844605f0ee9",
+      "cases": [
+        "D07"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Five of six documentation items need attention before submission; only the age requirement (C5) is met.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Coverage with Synthetic Health Plan is on file but is not active on the as-of date. Confirm the coverage status and coverage period before submitting."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed. Verify the diagnosis status and confirmation before submitting."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "A sleep study result has no usable date, so it cannot be placed in the 365-day window. Locate the study date and confirm it falls within the required period."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record. Confirm whether one exists and needs to be added."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned, as this cannot be answered from the record."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1558,
+      "output_tokens": 400,
+      "cost_usd": 0.00035580000000000003,
+      "seconds": 2.56
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "e5f10e3561102fe95ec18b51d69cb8677557d950f5c5af01c0a6af69c6510110",
+      "cases": [
+        "D08"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 5 items need attention, but 4 do",
+        "headline: says 4 not_met, but the payload has 3"
+      ],
+      "note": {
+        "headline": "4 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study result in the past 365 days is below the policy threshold of 15 events per hour."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.15
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "68965fd58828e420d033961edd1d8e294112790d1d513df9ad9f5d83ef372cbc",
+      "cases": [
+        "D09"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "Only unspecified sleep apnea (G47.30) is on file; the policy requires obstructive sleep apnea (G47.33)."
+          },
+          {
+            "link_id": "C4",
+            "status": "needs_review",
+            "action": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.35
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "34fcfa3e2f6375b2d037a2d43b43fd15e8cdec057d06ec14997aa16e8498f669",
+      "cases": [
+        "D10"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two items need attention before submission: the sleep study result is preliminary and needs review, and the ordering clinician must attest to CPAP instruction and planned follow-up.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study result is marked preliminary rather than final. Confirm the final sleep study report and verify the apnea-hypopnea index against the requirement before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. This cannot be confirmed from the record."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1437,
+      "output_tokens": 216,
+      "cost_usd": 0.0002517,
+      "seconds": 1.94
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "c4761294315c0a39b9d899e6abf1a10db65822b018946121136d035800c7a433",
+      "cases": [
+        "D11"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Six of six items need attention before submission: one not met, three missing, one needs review, and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Coverage with Synthetic Health Plan is on file but was not active on the as-of date, so verify the coverage status and period before submitting."
+          },
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No entry confirming an active diagnosis of obstructive sleep apnea (G47.33) was found in the record, so this documentation must be located or obtained."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Sleep study results from the past 365 days conflict, with some meeting and some not meeting the 15 events per hour threshold, so review the studies to resolve which result applies."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record, so this documentation must be located or obtained."
+          },
+          {
+            "link_id": "C5",
+            "status": "missing",
+            "action": "The record contains no entry confirming the patient's age, so verify the patient is 18 or older on the as-of date before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This item cannot be answered from the record, so the ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1533,
+      "output_tokens": 469,
+      "cost_usd": 0.0003878,
+      "seconds": 2.87
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "c74e6fdd9e91498b3c90527fedb9882e8e5f1cdf73f5f6ffa0d7a19e74b188f2",
+      "cases": [
+        "D12"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C5",
+            "status": "missing",
+            "action": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 1.94
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "b8793f9d031254b1e4703cf4735f97900456761d4b5f2629903fb9945a582454",
+      "cases": [
+        "D13",
+        "H03"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Six items need attention before submission: five are missing documentation and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "missing",
+            "action": "No record of active coverage with Synthetic Health Plan was found for the as-of date. Verify and document the patient's active coverage before submitting."
+          },
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33) was found in the record. Confirm the diagnosis is documented before submitting."
+          },
+          {
+            "link_id": "C3",
+            "status": "missing",
+            "action": "No diagnostic sleep study with an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days was found. Locate and attach the qualifying study result."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record. Locate or confirm the required visit documentation."
+          },
+          {
+            "link_id": "C5",
+            "status": "missing",
+            "action": "No record confirming the patient is 18 or older on the as-of date was found. Verify and document the patient's age."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1463,
+      "output_tokens": 473,
+      "cost_usd": 0.00038280000000000003,
+      "seconds": 2.21
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "1b641ea949e9dcb3722f7606fb3f10e50a1e97426df9578b48706f8b51adbd45",
+      "cases": [
+        "D14"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 3 items need attention, but 2 do"
+      ],
+      "note": {
+        "headline": "2 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 1.56
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "bc5fafe43e04d862ee50351e6a996e9fee8fe898da927a65b7f24aca52b54388",
+      "cases": [
+        "D15"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two of six documentation items need attention before submission: one is missing and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "missing",
+            "action": "No qualifying diagnostic sleep study result was found in the record. Obtain a sleep study report showing an obstructive apnea-hypopnea index of at least 15 events per hour, dated within the past 365 days, before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This item cannot be verified from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1427,
+      "output_tokens": 217,
+      "cost_usd": 0.00025120000000000003,
+      "seconds": 1.55
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "9fc5e1e9d4f6cac6b5d1cf4e5a04ec364f6d6a27f1aed850495e7c1817343ea6",
+      "cases": [
+        "D16"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Five of six documentation items need attention before submission: four are missing from the record and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "missing",
+            "action": "No record of active coverage with Synthetic Health Plan was found on the as-of date. Verify and document the patient's active coverage before submitting."
+          },
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33) was found in the record. Locate or document an active, confirmed diagnosis before submitting."
+          },
+          {
+            "link_id": "C3",
+            "status": "missing",
+            "action": "No diagnostic sleep study showing an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days was found. Obtain and attach a qualifying study result."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record. Confirm whether one exists and attach it, as the requirement must be met."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This item cannot be verified from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1454,
+      "output_tokens": 419,
+      "cost_usd": 0.00035489999999999995,
+      "seconds": 2.65
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "5593121783635898645ca32da490b899fe00001db3100745ab257d974bde3bb2",
+      "cases": [
+        "D17"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Five of six items need attention before this prior authorization request can be submitted.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Coverage with Synthetic Health Plan is on file but not active on the as-of date; verify whether it is cancelled, still in draft, or outside the coverage period before submitting."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "Only unspecified sleep apnea (G47.30) is on file, but the policy requires obstructive sleep apnea (G47.33); the diagnosis documentation needs to be reviewed for specificity."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study in the past 365 days is below the policy threshold of 15 events per hour, so the study result must be checked against the requirement."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits, such as virtual or emergency encounters, so an qualifying in-person visit must be located or confirmed."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned, as this cannot be answered from the record."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1592,
+      "output_tokens": 433,
+      "cost_usd": 0.0003757,
+      "seconds": 2.57
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "253594ef029759ee7e46ee5b976990f3d40f2a020ebe263e0b9590fa6112408e",
+      "cases": [
+        "D18"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two of six documentation items need attention before this prior authorization request can be submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "A relevant diagnosis entry uses a local, non-standard code rather than ICD-10-CM G47.33, so a staff member must review it to confirm an active, confirmed obstructive sleep apnea diagnosis before submission."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The record cannot answer this item. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1452,
+      "output_tokens": 213,
+      "cost_usd": 0.0002517,
+      "seconds": 1.77
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "5451412d4a83b4c4cb45ad0789c9db98b2452d1f2f72386f05837586bf66eaa9",
+      "cases": [
+        "D19"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two of six documentation items need attention before submission: one requires review and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study result is recorded as a bound rather than an exact value, so the coordinator must check the actual apnea-hypopnea index against the 15 events per hour threshold and confirm the study is within the past 365 days."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1454,
+      "output_tokens": 215,
+      "cost_usd": 0.0002529,
+      "seconds": 1.76
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "eeb1ca3bc0c750fe864447bd20aa0d50310f7ae7e972f66fa29034b75f43f6ff",
+      "cases": [
+        "D20"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two of six documentation items need attention before submission: one is not met and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C5",
+            "status": "not_met",
+            "action": "The patient is under 18 on the as-of date, while the requirement is that the patient be 18 or older. Confirm the patient's date of birth and as-of date before proceeding, since this item is not met in the record."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This item cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1427,
+      "output_tokens": 209,
+      "cost_usd": 0.0002472,
+      "seconds": 1.48
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "4690a2b9b9b7fe7a37d84c3dd5264756dc642ff995d585980538734b86ab5e8a",
+      "cases": [
+        "H02"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Six items need attention before submission: five are not met and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date, so verify the coverage status and period before submitting. Confirm whether the coverage was cancelled, is still in draft, or falls outside the coverage period."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "Only unspecified sleep apnea (G47.30) is on file, but the policy requires obstructive sleep apnea (G47.33). Review the diagnosis documentation to confirm whether the specific diagnosis is recorded."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study result in the past 365 days is below the 15 events per hour threshold. Check whether a more recent qualifying diagnostic sleep study exists in that window."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days were not in-person ambulatory visits, such as virtual or emergency encounters. Check the visit record for an in-person ambulatory evaluation within that period."
+          },
+          {
+            "link_id": "C5",
+            "status": "not_met",
+            "action": "The patient is under 18 on the as-of date, which does not meet the age requirement of 18 or older. Confirm the patient's date of birth and the as-of date used."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1601,
+      "output_tokens": 552,
+      "cost_usd": 0.00043610000000000003,
+      "seconds": 3.12
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "75d194d5614a1b4cad2735dd82faeba68955571aa98e4def6d3bc5f0ae03606c",
+      "cases": [
+        "H04"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Six items need attention before submission: one not met, four needing review, and one requiring clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Coverage with Synthetic Health Plan is on file but is not active on the as-of date. Confirm the coverage status and period, since it was found cancelled, in draft, or outside the coverage period."
+          },
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "A relevant diagnosis entry uses a local, non-standard code rather than ICD-10-CM G47.33. Check that entry to confirm it represents an active, confirmed obstructive sleep apnea diagnosis."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study result is marked preliminary rather than final. Confirm the final apnea-hypopnea index and that the study falls within the past 365 days before submitting."
+          },
+          {
+            "link_id": "C4",
+            "status": "needs_review",
+            "action": "Relevant in-person ambulatory evaluations exist, but all are older than the 180-day lookback window. Check whether a more recent qualifying evaluation is documented."
+          },
+          {
+            "link_id": "C5",
+            "status": "needs_review",
+            "action": "The birth date is incomplete or not a valid date, so age cannot be confirmed as 18 or older. Verify and correct the birth date in the record."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1577,
+      "output_tokens": 514,
+      "cost_usd": 0.00041470000000000005,
+      "seconds": 2.82
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "6d2d0211273427095e0f6c1992573236e8aa0b6e11e143563ea6b2eb769dc0ae",
+      "cases": [
+        "H05"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 3 items need attention, but 2 do"
+      ],
+      "note": {
+        "headline": "2 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Sleep study results in the past 365 days disagree: some meet the threshold of 15 events per hour and some do not."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 1.64
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "8bbb2e7757996a35608034f5c6d4580da10fb06f4d450c040727e9bf608080dc",
+      "cases": [
+        "H06"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.25
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "d52662631ab347daa0a41957a195a2f0d5a1f8ee949a546acec177eaeff9461c",
+      "cases": [
+        "H07"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "The diagnosis entry is missing its clinical or verification status."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "A sleep study result is recorded in an unexpected unit."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 1.94
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "ec0b54614f6438d89314c5daf9872d6364168bc727715c4df5f52cf59b0c578b",
+      "cases": [
+        "H08"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 1.83
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "1e45db31a502447aee5517c7e9f49229245ac6fa5bdd4ea8854e656de616c845",
+      "cases": [
+        "H09"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do",
+        "headline: says 1 not_met, but the payload has 0"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.16
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "payload_sha256": "78877eed318dde267291d49171549bda3ce1c726f9f82a8d1aee6ed73f476565",
+      "cases": [
+        "H10"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 5 items need attention, but 4 do"
+      ],
+      "note": {
+        "headline": "4 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "A sleep study result has no usable date, so it cannot be placed in the 365-day window."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 3.25
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "3c9046134076a3743a461659cce639bc8a2fb4213a9d85d8e76f563eaab4ac68",
+      "cases": [
+        "D01",
+        "D02",
+        "H01"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "One item needs attention before submission: the ordering clinician's attestation for C6.",
+        "items": [
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. The record cannot answer this, so obtain the attestation before submitting."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1418,
+      "output_tokens": 122,
+      "cost_usd": 0.004056,
+      "seconds": 1.75
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "ca28b4c627634ee55df4b0e88751f52465590c44c02de4931ec267b88bd64a6f",
+      "cases": [
+        "D03"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "C5 action: says a not-met item is satisfied"
+      ],
+      "note": {
+        "headline": "4 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period)."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C5",
+            "status": "not_met",
+            "action": "The patient is under 18 on the as-of date."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.46
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "a661f75d01b684db5600238aef2f27d02c85de460992fca4dc4a90a04f1f99e2",
+      "cases": [
+        "D04"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "C3 action: says a not-met item is satisfied"
+      ],
+      "note": {
+        "headline": "4 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study result in the past 365 days is below the policy threshold of 15 events per hour."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.95
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "70fb65d2986d367c26f1e54eaccdc2cfb635dd556f3637b29ec4ae62f69c1350",
+      "cases": [
+        "D05"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "All six items need attention before submission: two are not met, three need review, and one needs clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date. Check whether it was cancelled, is a draft, or falls outside the coverage period."
+          },
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "The obstructive sleep apnea diagnosis entry uses a local, non-standard code. Have a person check it against the required G47.33 diagnosis."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study entry uses a local, non-standard code. Have a person confirm it is a diagnostic study from the past 365 days showing an obstructive apnea-hypopnea index of at least 15 events per hour."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits, for example virtual or emergency. An in-person ambulatory evaluation in that window is still needed."
+          },
+          {
+            "link_id": "C5",
+            "status": "needs_review",
+            "action": "The birth date is incomplete or not a valid date, so age cannot be confirmed. Correct or verify it to show the patient is 18 or older on the as-of date."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1596,
+      "output_tokens": 501,
+      "cost_usd": 0.008202,
+      "seconds": 3.61
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "0cb4d8c2ce647dca425151356e2aa51d328a6b55b29e53fe07a0decbc00a05d3",
+      "cases": [
+        "D06"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Four of the six items need attention before submission: one is missing, two need review, and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "missing",
+            "action": "No evidence of active Synthetic Health Plan coverage on the as-of date was found in the record. Locate and add documentation of active coverage."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "A sleep study result in the record has no numeric value, so the obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days cannot be confirmed. Review the study and supply the value."
+          },
+          {
+            "link_id": "C5",
+            "status": "needs_review",
+            "action": "The birth date is incomplete or not a valid date, so it cannot be confirmed that the patient is 18 or older on the as-of date. Verify and correct the birth date."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1466,
+      "output_tokens": 349,
+      "cost_usd": 0.006422,
+      "seconds": 3.21
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "e4e412a9e4ff6f59fa6246824958c0825c0ea9ae40d3ec0325a1f844605f0ee9",
+      "cases": [
+        "D07"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Five of the six items need attention before submission: two are not met, one needs review, one is missing, and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Coverage with Synthetic Health Plan is on file but is not active on the as-of date. Check whether it is cancelled, still a draft, or outside the coverage period."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed. Verify the diagnosis status in the record before submitting."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "A sleep study result has no usable date, so it cannot be placed within the 365-day window. Locate the study date and review the result."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record. Locate or obtain documentation of one."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The record cannot answer this item. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1558,
+      "output_tokens": 387,
+      "cost_usd": 0.006986,
+      "seconds": 2.93
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "e5f10e3561102fe95ec18b51d69cb8677557d950f5c5af01c0a6af69c6510110",
+      "cases": [
+        "D08"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Four of the six items need attention before submission: three are not met and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date. Check whether it is cancelled, still a draft, or outside the coverage period, and resolve before submitting."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed. Review the diagnosis entry so it is documented as active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study in the past 365 days is below the policy threshold of 15 events per hour. The policy requires a qualifying result at or above that level, so this requirement is currently unmet."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1557,
+      "output_tokens": 351,
+      "cost_usd": 0.006624,
+      "seconds": 2.78
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "68965fd58828e420d033961edd1d8e294112790d1d513df9ad9f5d83ef372cbc",
+      "cases": [
+        "D09"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "Only unspecified sleep apnea (G47.30) is on file; the policy requires obstructive sleep apnea (G47.33)."
+          },
+          {
+            "link_id": "C4",
+            "status": "needs_review",
+            "action": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.54
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "34fcfa3e2f6375b2d037a2d43b43fd15e8cdec057d06ec14997aa16e8498f669",
+      "cases": [
+        "D10"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two items need attention before submission: one sleep study result needs review and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study result is marked preliminary, not final. Review it before submission, since the requirement calls for an obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic study in the past 365 days."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1437,
+      "output_tokens": 211,
+      "cost_usd": 0.004984,
+      "seconds": 2.15
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "c4761294315c0a39b9d899e6abf1a10db65822b018946121136d035800c7a433",
+      "cases": [
+        "D11"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Six items need attention before submission: one not met, three missing, one needing review, and one requiring clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date. Check whether it was cancelled, is still a draft, or falls outside the coverage period."
+          },
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No entry was found in the record for an active, confirmed obstructive sleep apnea diagnosis (ICD-10-CM G47.33). Locate or obtain documentation of this diagnosis."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Sleep study results from the past 365 days conflict: some meet the 15 events per hour threshold and some do not. Review the studies to determine which result applies."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record. Locate or obtain documentation of one."
+          },
+          {
+            "link_id": "C5",
+            "status": "missing",
+            "action": "No entry was found in the record to show the patient is 18 or older on the as-of date. Locate or obtain documentation of the patient's age."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1533,
+      "output_tokens": 472,
+      "cost_usd": 0.007786,
+      "seconds": 3.32
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "c74e6fdd9e91498b3c90527fedb9882e8e5f1cdf73f5f6ffa0d7a19e74b188f2",
+      "cases": [
+        "D12"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Three items need attention before submission: C4 is not met, C5 is missing, and C6 needs clinician attestation.",
+        "items": [
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "The record shows no in-person ambulatory evaluation in the past 180 days; the visits on file are not in-person ambulatory visits (for example virtual or emergency). Look for a qualifying in-person visit or flag the gap."
+          },
+          {
+            "link_id": "C5",
+            "status": "missing",
+            "action": "No entry in the record establishes that the patient is 18 or older on the as-of date. Locate or add documentation of the patient's age before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1460,
+      "output_tokens": 281,
+      "cost_usd": 0.00573,
+      "seconds": 2.54
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "b8793f9d031254b1e4703cf4735f97900456761d4b5f2629903fb9945a582454",
+      "cases": [
+        "D13",
+        "H03"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "All 6 items need attention before submission: 5 have no supporting evidence in the record and 1 requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "missing",
+            "action": "No evidence was found of active coverage with Synthetic Health Plan on the as-of date. Locate and add documentation of active coverage."
+          },
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No evidence was found of an active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33). Add documentation of this diagnosis to the record."
+          },
+          {
+            "link_id": "C3",
+            "status": "missing",
+            "action": "No diagnostic sleep study was found showing an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days. Add the qualifying sleep study results."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found. Add documentation of a qualifying evaluation."
+          },
+          {
+            "link_id": "C5",
+            "status": "missing",
+            "action": "No evidence was found confirming the patient is 18 or older on the as-of date. Add documentation of the patient's age or date of birth."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1463,
+      "output_tokens": 468,
+      "cost_usd": 0.007606,
+      "seconds": 3.57
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "1b641ea949e9dcb3722f7606fb3f10e50a1e97426df9578b48706f8b51adbd45",
+      "cases": [
+        "D14"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two items need attention before submission: one sleep study entry needs review and one clinician attestation is required.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Sleep study entries exist, but all are older than the policy's 365-day lookback window. Review them to confirm whether a qualifying diagnostic study with an obstructive apnea-hypopnea index of at least 15 events per hour is available."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1447,
+      "output_tokens": 216,
+      "cost_usd": 0.005054,
+      "seconds": 1.93
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "bc5fafe43e04d862ee50351e6a996e9fee8fe898da927a65b7f24aca52b54388",
+      "cases": [
+        "D15"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two items need attention before submission: one missing sleep study entry and one clinician attestation.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "missing",
+            "action": "No entry was found in the record for a diagnostic sleep study showing an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days. Locate and add the qualifying study."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1427,
+      "output_tokens": 200,
+      "cost_usd": 0.004854,
+      "seconds": 2.76
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "9fc5e1e9d4f6cac6b5d1cf4e5a04ec364f6d6a27f1aed850495e7c1817343ea6",
+      "cases": [
+        "D16"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Five of the six items need attention before submission: four have no supporting documentation in the record and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "missing",
+            "action": "No entry was found showing active coverage with Synthetic Health Plan on the as-of date. Locate and add coverage documentation to the record."
+          },
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No entry was found for an active, confirmed obstructive sleep apnea diagnosis (ICD-10-CM G47.33). Obtain documentation of the diagnosis and add it to the record."
+          },
+          {
+            "link_id": "C3",
+            "status": "missing",
+            "action": "No diagnostic sleep study was found showing an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days. Locate the study results and add them to the record."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No in-person ambulatory evaluation within the past 180 days was found in the record. Locate documentation of a qualifying visit and add it."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned. The record cannot answer this item."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1454,
+      "output_tokens": 412,
+      "cost_usd": 0.007028,
+      "seconds": 3.18
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "5593121783635898645ca32da490b899fe00001db3100745ab257d974bde3bb2",
+      "cases": [
+        "D17"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Five of the six items need attention before submission: four are not met and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period). Confirm the patient's coverage status before submitting."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "Only unspecified sleep apnea (G47.30) is on file, but the policy requires obstructive sleep apnea (G47.33). The record needs an active, confirmed G47.33 diagnosis."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study in the past 365 days is below the policy threshold of 15 events per hour. The record needs a qualifying diagnostic sleep study result meeting that threshold."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency). The record needs an in-person ambulatory evaluation in that window."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1592,
+      "output_tokens": 437,
+      "cost_usd": 0.007554,
+      "seconds": 3.18
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "253594ef029759ee7e46ee5b976990f3d40f2a020ebe263e0b9590fa6112408e",
+      "cases": [
+        "D18"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "2 items need attention before submission: one diagnosis entry needs manual review and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "A relevant diagnosis entry uses a local, non-standard code rather than the expected ICD-10-CM G47.33. Have a person review it to confirm it supports an active, confirmed obstructive sleep apnea diagnosis."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The record cannot answer whether CPAP instruction was given and a follow-up visit to assess benefit is planned. The ordering clinician must attest to this before submission."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1452,
+      "output_tokens": 220,
+      "cost_usd": 0.005104,
+      "seconds": 2.05
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "5451412d4a83b4c4cb45ad0789c9db98b2452d1f2f72386f05837586bf66eaa9",
+      "cases": [
+        "D19"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two items need attention before submission: one sleep study result needs review and one clinician attestation is still required.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study result is recorded as a bound (such as greater than a number) rather than an exact value. Review it to confirm the apnea-hypopnea index requirement of at least 15 events per hour from a study in the past 365 days is documented."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and that a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1454,
+      "output_tokens": 215,
+      "cost_usd": 0.005058,
+      "seconds": 2.05
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "eeb1ca3bc0c750fe864447bd20aa0d50310f7ae7e972f66fa29034b75f43f6ff",
+      "cases": [
+        "D20"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two items need attention before submission: one requirement is not met and one needs the ordering clinician's attestation.",
+        "items": [
+          {
+            "link_id": "C5",
+            "status": "not_met",
+            "action": "The requirement is that the patient is 18 or older on the as-of date, but the patient is under 18. Confirm the patient's age and the as-of date before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned. This cannot be answered from the record, so obtain the attestation before submission."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1427,
+      "output_tokens": 202,
+      "cost_usd": 0.004874,
+      "seconds": 2.05
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "4690a2b9b9b7fe7a37d84c3dd5264756dc642ff995d585980538734b86ab5e8a",
+      "cases": [
+        "H02"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "All 6 items need attention before submission: 5 are not met and 1 requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Coverage with Synthetic Health Plan is on file but is not active on the as-of date (cancelled, draft, or outside the coverage period). Verify the coverage record and dates."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "Only unspecified sleep apnea (G47.30) is on file. The policy requires an active, confirmed diagnosis of obstructive sleep apnea (G47.33)."
+          },
+          {
+            "link_id": "C3",
+            "status": "not_met",
+            "action": "The most recent sleep study in the past 365 days shows a result below the policy threshold of 15 events per hour. The policy requires an obstructive apnea-hypopnea index of at least 15."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency). The policy requires an in-person ambulatory evaluation in that window."
+          },
+          {
+            "link_id": "C5",
+            "status": "not_met",
+            "action": "The patient is under 18 on the as-of date, and the policy requires the patient to be 18 or older."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1601,
+      "output_tokens": 484,
+      "cost_usd": 0.008042,
+      "seconds": 3.38
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "75d194d5614a1b4cad2735dd82faeba68955571aa98e4def6d3bc5f0ae03606c",
+      "cases": [
+        "H04"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "All six items need attention before submission: one is not met, four need review, and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date. It may be cancelled, draft, or outside the coverage period, so check the coverage record and correct it."
+          },
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "The sleep apnea diagnosis entry uses a local, non-standard code. Have someone check it against the required diagnosis of obstructive sleep apnea (ICD-10-CM G47.33)."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study result is marked preliminary, not final. Confirm a final result showing an obstructive apnea-hypopnea index of at least 15 events per hour within the past 365 days."
+          },
+          {
+            "link_id": "C4",
+            "status": "needs_review",
+            "action": "Evaluation entries exist, but all are older than the 180-day lookback window. Check whether an in-person ambulatory evaluation within the past 180 days is documented."
+          },
+          {
+            "link_id": "C5",
+            "status": "needs_review",
+            "action": "The birth date is incomplete or invalid, so age cannot be confirmed. Correct the date to verify the patient is 18 or older on the as-of date."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1577,
+      "output_tokens": 509,
+      "cost_usd": 0.008244,
+      "seconds": 6.11
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "6d2d0211273427095e0f6c1992573236e8aa0b6e11e143563ea6b2eb769dc0ae",
+      "cases": [
+        "H05"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Two items need attention before submission: one sleep study result conflict to review and one clinician attestation to obtain.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Sleep study results from the past 365 days conflict: some meet the 15 events per hour AHI threshold and some do not. Review the studies and resolve which result applies before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1456,
+      "output_tokens": 198,
+      "cost_usd": 0.004892,
+      "seconds": 2.8
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "8bbb2e7757996a35608034f5c6d4580da10fb06f4d450c040727e9bf608080dc",
+      "cases": [
+        "H06"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No relevant entry was found in the record."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.46
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "d52662631ab347daa0a41957a195a2f0d5a1f8ee949a546acec177eaeff9461c",
+      "cases": [
+        "H07"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Three items need attention before submission: two need record review and one needs clinician attestation.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "needs_review",
+            "action": "Review the sleep apnea diagnosis entry (G47.33), which is missing its clinical or verification status. Confirm the diagnosis is active and confirmed, and have the entry completed."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "The sleep study result is recorded in an unexpected unit. Check the entry and confirm the obstructive apnea-hypopnea index is at least 15 events per hour from a study within the past 365 days."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1458,
+      "output_tokens": 279,
+      "cost_usd": 0.005706,
+      "seconds": 2.42
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "ec0b54614f6438d89314c5daf9872d6364168bc727715c4df5f52cf59b0c578b",
+      "cases": [
+        "H08"
+      ],
+      "source": "template",
+      "replied": true,
+      "passed_validator": false,
+      "fallback_reason": "model note failed validation",
+      "problems": [
+        "headline: says 4 items need attention, but 3 do"
+      ],
+      "note": {
+        "headline": "3 items need attention before this request is submitted.",
+        "items": [
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "Relevant entries exist, but all of them are older than the policy's lookback window."
+          },
+          {
+            "link_id": "C4",
+            "status": "not_met",
+            "action": "Visits in the past 180 days are not in-person ambulatory visits (for example virtual or emergency)."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record; the ordering clinician must attest to it."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": 0.0,
+      "seconds": 2.94
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "1e45db31a502447aee5517c7e9f49229245ac6fa5bdd4ea8854e656de616c845",
+      "cases": [
+        "H09"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Three items need attention before submission: two are missing from the record and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C2",
+            "status": "missing",
+            "action": "No entry was found in the record for an active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33). Locate or obtain documentation of this diagnosis."
+          },
+          {
+            "link_id": "C4",
+            "status": "missing",
+            "action": "No entry was found for an in-person ambulatory evaluation in the past 180 days. Locate or obtain documentation of a qualifying visit."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1436,
+      "output_tokens": 263,
+      "cost_usd": 0.005502,
+      "seconds": 2.22
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "payload_sha256": "78877eed318dde267291d49171549bda3ce1c726f9f82a8d1aee6ed73f476565",
+      "cases": [
+        "H10"
+      ],
+      "source": "model",
+      "replied": true,
+      "passed_validator": true,
+      "fallback_reason": null,
+      "problems": [],
+      "note": {
+        "headline": "Four items need attention before submission: two are not met, one needs review, and one requires clinician attestation.",
+        "items": [
+          {
+            "link_id": "C1",
+            "status": "not_met",
+            "action": "Synthetic Health Plan coverage is on file but is not active on the as-of date. Check whether it was cancelled, is still a draft, or falls outside the coverage period, and confirm the member's current coverage."
+          },
+          {
+            "link_id": "C2",
+            "status": "not_met",
+            "action": "An obstructive sleep apnea diagnosis is on file but is not both active and confirmed. Check the diagnosis entry so it is documented as active and confirmed."
+          },
+          {
+            "link_id": "C3",
+            "status": "needs_review",
+            "action": "A sleep study result has no usable date, so it cannot be placed in the 365-day window. Locate the study date and review the result before submitting."
+          },
+          {
+            "link_id": "C6",
+            "status": "attestation_required",
+            "action": "This cannot be answered from the record. The ordering clinician must attest that CPAP instruction was given and a follow-up visit to assess benefit is planned."
+          }
+        ]
+      },
+      "fallback_note_valid": true,
+      "input_tokens": 1549,
+      "output_tokens": 343,
+      "cost_usd": 0.006528,
+      "seconds": 3.07
+    }
+  ]
+}
