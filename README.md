@@ -127,6 +127,18 @@ exact payload, asks you to approve it, and only then calls the Anthropic API. To
 copy `.env.example` to `.env`, add a key from a dedicated Claude Console workspace with a
 spend limit, run `set -a; source .env; set +a`, and restart the app. Never commit `.env`.
 
+**Check a bundle from another tool.** The app only offers the bundled cases. To check a
+synthetic record held somewhere else, use the command-line entry point. It runs the same
+parser, engine, policy and template note, and calls no model. The bundle must carry the
+synthetic-data tag.
+
+```
+python scripts/check_bundle.py RECORD.json --as-of 2026-08-01 --json
+```
+
+[care-journey](https://github.com/pushkarc20/care-journey) uses this to check one fictional
+patient's record, which it shares with CareSignal and the EOB Explainer.
+
 ## Repository map
 
 | Path | Contents |
@@ -139,7 +151,7 @@ spend limit, run `set -a; source .env; set +a`, and restart the app. Never commi
 | fixtures/patients/ | 20 dev and 10 held-out synthetic patients |
 | src/pacheck/ | Parser, engine, outputs, payload, note validator, LLM client, app logic |
 | app/streamlit_app.py | Local demo app |
-| scripts/ | Fixture generation, held-out freeze and run, wording comparison |
+| scripts/ | Fixture generation, held-out freeze and run, wording comparison, `check_bundle.py` for other tools |
 
 ## Limitations
 
